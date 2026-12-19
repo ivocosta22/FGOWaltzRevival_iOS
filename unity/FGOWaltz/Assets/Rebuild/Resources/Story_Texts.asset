@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 146c829b63d364366b8fbf31f54b6ec5, type: 3}
+  m_Name: Story_Texts
+  m_EditorClassIdentifier: Assembly-CSharp::Rebuild.Data.StoryCatalog
+  scenarioPrefab: {fileID: 0}
+  scenarios:
+  - {fileID: 4900000, guid: 78b2e294cbcabe94aab2c43594c0862a, type: 3}
+  - {fileID: 4900000, guid: 245e80339fb0e4846b03903e2a8a9166, type: 3}
+  - {fileID: 4900000, guid: 204b669e5024e27459e6a3f98f45a81d, type: 3}
+  - {fileID: 4900000, guid: 022e8dac2eaec7d41b8ab1044ebca667, type: 3}
+  - {fileID: 4900000, guid: a8c15d3de4d49024689d066d064bda75, type: 3}
+  - {fileID: 4900000, guid: 9d459a13cbdf4a84aaf67f9b8dab36ff, type: 3}
+  - {fileID: 4900000, guid: 611c7752062937d40b4e97a0b5141b90, type: 3}
+  - {fileID: 4900000, guid: 0606944fc65ac434681d20068c938d8e, type: 3}
+  - {fileID: 4900000, guid: a2ebe1bcc53ab2e49821d91f22129100, type: 3}
+  - {fileID: 4900000, guid: 8142972bb09f7d745bbaa4f6452545e2, type: 3}
+  - {fileID: 4900000, guid: b3cd6e6af1d713545b5468c0cf7b526c, type: 3}
+  - {fileID: 4900000, guid: c1e82f813057d4e4c9c1e9c77951fb19, type: 3}
+  - {fileID: 4900000, guid: 61bcd8068c8b51b49a0917914a3cd70b, type: 3}
+  - {fileID: 4900000, guid: 1dba1a332b299ac448f273591084b21e, type: 3}
+  - {fileID: 4900000, guid: ca42297c8f257a241801c7208a2b6e93, type: 3}
+  - {fileID: 4900000, guid: 48fe48671ee248f4eb55857a51469909, type: 3}
+  - {fileID: 4900000, guid: 83123f0c1e52c8a4786e8edf1ce444a9, type: 3}
+  - {fileID: 4900000, guid: 2993668a533824c46b6f5b88ab0beed1, type: 3}
+  - {fileID: 4900000, guid: ddda4e08563aae74696237a09299a233, type: 3}
+  - {fileID: 4900000, guid: 91b7eeb879d405a418e6588ef80d985e, type: 3}
+  - {fileID: 4900000, guid: e4d0131cae0d42f41a4b2b5c4453f4bf, type: 3}
+  - {fileID: 4900000, guid: 9c7ddeb47a68376449e8630d27f64d57, type: 3}
+  - {fileID: 4900000, guid: bf99ca28825f91548909abd1dfcf0dc9, type: 3}
+  - {fileID: 4900000, guid: 2bc588708aaad8e4e9bd64d1d349a8ca, type: 3}
+  - {fileID: 4900000, guid: 02b551edf7edd4c448174cc911296469, type: 3}
+  - {fileID: 4900000, guid: 86849dc386278cb4a9a947ed21400359, type: 3}
+  - {fileID: 4900000, guid: ac04fa37146251248ac6b4f1f2e92636, type: 3}
+  - {fileID: 4900000, guid: e249f3a453f8191478f8f183b4d16d3c, type: 3}
+  scenarioBackgrounds:
+  - {fileID: 21300000, guid: 5d4c75dc79f7f2243ae436df36b15528, type: 2}
+  - {fileID: 21300000, guid: 6dc8c39fa5e052e46beb5ab8a735193b, type: 2}
+  - {fileID: 21300000, guid: fa46cb6efe2dbd141a1a96ea18dc5b19, type: 2}
+  - {fileID: 21300000, guid: c1ae5080b7ef6a047ab54c6be631046b, type: 2}
+  - {fileID: 21300000, guid: 8250d0e692504f74eaf37facb3526fc1, type: 2}
+  - {fileID: 21300000, guid: d57d18a4699a5e04691d767684eb98f6, type: 2}
+  - {fileID: 21300000, guid: 197715ffc794a8046a596428ec55f2b2, type: 2}
+  - {fileID: 21300000, guid: d75f55c8915ef0b4f9f1734ccf0cc120, type: 2}
+  chapters: []
+  selectGenderPrefab: {fileID: 0}
+  nameEntryPrefab: {fileID: 0}
+  birthdayEntryPrefab: {fileID: 0}
+  tutorialPagePrefab: {fileID: 0}
+  tutorialMaskPrefab: {fileID: 0}
+  tutorialSteps: 
+  tutorialTexts: []
+  tutorialAlign: 
+  tutorialTouchIcon: 
+  tutorialImages: []

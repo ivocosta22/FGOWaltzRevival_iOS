@@ -1,0 +1,142 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 146c829b63d364366b8fbf31f54b6ec5, type: 3}
+  m_Name: Story_Tutorial
+  m_EditorClassIdentifier: Assembly-CSharp::Rebuild.Data.StoryCatalog
+  scenarioPrefab: {fileID: 0}
+  scenarios: []
+  scenarioBackgrounds: []
+  chapters: []
+  selectGenderPrefab: {fileID: 0}
+  nameEntryPrefab: {fileID: 0}
+  birthdayEntryPrefab: {fileID: 0}
+  tutorialPagePrefab: {fileID: 1709254077376921, guid: 5d0ad21c901a84f4a8f4a45b490f6698, type: 3}
+  tutorialMaskPrefab: {fileID: 1709254077376921, guid: ac5216b732d459c4d90617aba0afee9f, type: 3}
+  tutorialSteps: 0100000002000000030000000400000005000000060000000700000008000000090000000a0000000b0000000c0000000d0000000e0000000f000000100000001100000012000000130000001400000015000000160000001700000018000000190000001a0000001b0000001c0000001d0000001e0000001f000000200000002100000022000000230000002400000025000000260000002700000028000000290000002a0000002b0000002c0000002d0000002e0000002f000000300000003100000032000000330000003400000035000000i
+  tutorialTexts:
+  - 
+  - "\u3010\u3000How to Play\u3000\u3011\r\n<color=#00FFFF>Two rings (notes)</color> will appear on the screen\r\nin sync with your Servant's dance. As the\r\nMaster, you must tap them to match your\r\nServant's rhythm and bring the dance to life."
+  - "When the two gradually shrinking rings\r\noverlap, <color=#00FFFF>tap anywhere you like on the screen</color>\r\nto make a successful input. Depending on\r\nyour timing, one of three ratings is shown:\r\n<space=-0.6em>\u300CPerfect > Great > No Rating\u300D"
+  - "At this ball, the connection you forge with\r\nyour Servant through dancing is evaluated\r\nas <color=#00FFFF>Unison</color>. Successfully hitting notes will\r\ngradually fill the<color=#00FFFF>\u300CUnison %\u300D<space=-0.6em>, and at 100%\nyour\u300CUnison Lv.\u300Dincreases</color>.\r"
+  - 'When the level increases, your Servant will</color>
+
+    share their <color=#00FFFF>feelings towards their Master</color>.
+
+    Raise the level and aim for an even deeper
+
+    connection!'
+  - "Notes mainly appear in sync with <color=#00FFFF>the hand\r\nchoreography</color>. Keep an eye on their hand\r\nmovements, and aim for <color=#00FFFF>successful inputs\r\nat the Perfect timing</color>, which fills up more\r\nof the\u300CUnison %\u300D<space=-0.6em>!"
+  - 
+  - 
+  - "We will now begin the ball in the Moonlight.\r\n\r\nTapping the icon opens the\u300CMENU\u300D<space=-0.6em>."
+  - "Please select\u300CPromenade\u300D\r\nfrom the\u300CMENU\u300D<space=-0.6em>."
+  - "Please select\u300CPrologue\u300D<space=-0.6em>."
+  - "Please select the\n\u300CPersonal Training\u300D\nquest."
+  - "\u3010\u3000Quest Clear Conditions\u3000\u3011\nTo complete the quest, you must fulfill\r\n<color=#00FFFF>at least one of the of the three mission\r\ncriteria</color>:\u300CUnison Lv.\u300D<space=-0.6em>,\u300CPerfect\u300Dor\u300CCombo\u300D"
+  - "For the first mission requirement, a\r\n<color=#00FFFF><space=-0.6em>\u300CMaximum Unison Lv. Reached\u300D\r</color>\ntarget is set for each quest.\r\nSuccessfully hit the notes to raise your level!"
+  - "For the second mission requirement, a\r\n<color=#00FFFF><space=-0.6em>\u300CTotal of Successful Perfect Inputs\u300D\r</color>\ntarget is set for each quest. Keep the timing\r\nin mind and successfully hit Perfects!"
+  - "For the third mission requirement, a\r\n<color=#00FFFF><space=-0.6em>\u300CHighest Consecutive Combo Count\u300D\r</color>\ntarget is set for each quest. Keep it going\r\nby landing Perfect or Great hits!"
+  - "\u3010\u3000Results and Rank\u3000\u3011\r\nAt the end of a quest, your Rank is decided\r\nbased to how many missions you completed:\r\n<space=-0.6em>\u300C C \uFF1C B \uFF1C A \uFF1C S \u300D\r\nThe quest <color=#00FFFF>is cleared with a B Rank or higher</color>."
+  - "\u3010\u3000Acquiring DP\u3000\u3011\r\nOn the Result Screen, you can earn\r\n<space=-0.6em><color=#00FFFF>\u300CDP (Dance Points)\u300D</color>based on your Rank.\r\n(<space=-0.6em>\u300CDP\u300Dis a consumable item used in quests\r\nunlocked after clearing\u300CPromenade\u300D<space=-0.6em>)"
+  - "\u3010\u3000Game Options\u3000\u3011\r\nYou can adjust the <color=#00FFFF>Volume Seetings</color> if you\r\nnotice any audio desync or the <color=#00FFFF>Graphics\r\nSettings</color> if the game is running slowly.\r\n\u203B Settings can be changed at any time."
+  - 
+  - "\u3010\u3000Master Skill\u3000\u3011\r\nOnce a certain number of\u300CPerfects\u300Dare\r\nsuccessfully landed, a<color=#00FFFF>\u300CMaster Skill\u300D</color>\r\nbecomes available. It can be activated at any\r\nmoment by pressing the Master Skill button."
+  - 'After activating it, a special dance sequence
+
+    featuring your Servant will take place. <color=#00FFFF>Tap
+
+    repeatedly the notes that appear anywhere
+
+    you like on the screen to get a huge Combo</color>!'
+  - "The\u300CMaster Skill\u300Dhas levels. It rises up to \r\nLv. 3 according to your\u300CUnison Lv.\u300Dand\r\n<color=#00FFFF>increases the Combo you can earn</color>. Once\r\nused, the Skill resets to 0, and you can use it\nagain after a set amount of\u300CPerfect\u300Dhits."
+  - "\u3010\u3000Tips for Hitting Perfects\u3000\u3011\nAs your\u300CUnison Lv.\u300Drises, the\u300CUnison\nSkill\u300Dactivates, <color=#00FFFF>temporarily boosting the\nnumber of\u300CPerfects\u300Dyou earn</color>. Make the\nmost of the skill to rack up\u300CPerfects\u300D<space=-0.6em>!"
+  - 
+  - 
+  - "\u3010\u3000Tricks\u3000\u3011\r\nBy successfully performing<color=#00FFFF> a specific flick\r\ninput a total of 3 times</color> in sync with the note\r\ninput timing, a\u300CTrick\u300Dwill activate. Flicks\r\ncan be performed anywhere on the screen."
+  - "When a\u300CTrick\u300Dactivates, your Servant will\r\ntemporarily change into a Sub Dress. During\r\nthat time, the\u300CTrick Skill\u300Dactivates, and <color=#00FFFF>the\r\namount of\u300CUnison %\u300Dyou earn increases\r\nfor a set duration</color>."
+  - "After being activated, a\u300CTrick\u300Dwill enter a\r\ncooldown state, but <color=#00FFFF>by successfully hitting\r\na set number of\u300CCombo\u300D<space=-0.6em>, it will become\r\navailable again</color>. Be sure to keep your\r\n<space=-0.6em>\u300CCombo\u300Dgoing!"
+  - "In this quest, by successfully performing\r\nright flick inputs on a total of 3 notes, you\r\ncan activate a\u300CTrick\u300D<space=-0.6em>. Activate it <color=#00FFFF>as often\r\nas you like, whenever you choose</color>, to earn\r\neven more\u300CUnison %\u300D<space=-0.6em>!"
+  - 
+  - "\u3010\u3000Dresses and Skills\u3000\u3011\nThe<color=#00FFFF>\u300CMain Dress\u300D</color>equipped by your Servant\nand the<color=#00FFFF>\u300CSub Dress\u300D</color>they temporarily\nswitch into during a Trick are set for\neach quest."
+  - "In\u300CMain Dress Settings\u300D<space=-0.6em>, you can check the\r\ndetails of the\u300CUnison Skill\u300Dthat activates\r\nafter your\u300CUnison Lv.\u300Dlevels up. <color=#00FFFF>This skill\r\nis effective for earning lots of\u300CPerfects\u300D</color><space=-0.6em>."
+  - "In\u300CSub Dress Settings\u300D<space=-0.6em>, you can check the\r\nflick inputs required to activate each\u300CTrick\u300D\r\nand the details of their\u300CTrick Skills\u300D<space=-0.6em>.\r\n<color=#00FFFF>These skills are effective for earning lots\r\nof\u300CUnison %\u300D</color><space=-0.6em>."
+  - "\u3010\u3000Missions\u3000\u3011\r\nBy tapping the \"i\" button, you can check the\r\nmission details for the quest and your best\r\nrecord. <color=#00FFFF>Using Skills is essential for clearing\r\nthem</color>. Skills can be stacked, so aim for that!"
+  - "\u3010\u3000Advanced Techniques\u3000\u3011\r\nBy <color=#00FFFF>tapping directly on the note's position</color>,\r\nthe amount of\u300CUnison %\u300Dgained increases.\r\nThis is a key technique for raising your rank,\r\nso start using it gradually wherever you can!"
+  - 
+  - "\u3010\u3000Changing Dresses\u3000\u3011\r\nYou can set your\u300CSub Dresses\u300Dfreely in\r\nthis quest.\r\nBefore starting the quest, make sure to\r\n<color=#00FFFF>set each of your three\u300CSub Dresses\u300D</color><space=-0.6em>."
+  - "You can set dresses with the\u300CChange\u300D\r\nbutton. <color=#00FFFF>If you don't set a dress, you won't be\r\nable to use\u300CTrick Skills\u300D</color>. Also, no matter\r\nwhich dress you set, the\u300CTrick Skill\u300Ddoes\r\nnot change, so <color=#00FFFF>set any dress you like freely</color>!"
+  - 
+  - "\u3010\u3000Exhibition\u3000\u3011\r\n<space=-0.6em>\u300CExhibition\u300Dis a mode where you can\r\n<color=#00FFFF>freely combine and enjoy different dresses\r\nand dance stages from quests</color>!"
+  - "By spending\u300CDP (Dance Points)\u300D<space=-0.6em>, you can\r\nunlock various features available for each\r\nquest. When you select a newly unlocked\r\nfeature and clear the quest, you can earn\r\n<color=#00FFFF>First-Clear Bonus DP</color>."
+  - "Each time you unlock a feature,\r\nthe<color=#00FFFF>\u300CCompletion Rate (CR)\u300D</color>increases. When\r\nthe Completion Rate reaches a certain value,\r\nyou may obtain <color=#00FFFF>special rewards</color>."
+  - "Unlock all the features in every quest and\r\naim for a<color=#00FFFF>\u300C100% Completion Rate\u300D</color><space=-0.6em>!"
+  - "\u3010\u3000Tips\_for\_Clearing\_Exhibition\u3000\u3011\r\nIn\_the\u300CExtra\u300Dmode\_unlocked\_in\_Exhibition,\r\nis\_possible\_to\_<color=#00FFFF>achieve\_a\_Rank\_better\_than\u300CS\u300D</color><space=-0.6em>.\r\nYou\_can\_earn\_more\u300CDP\u300Dbased\_on\_your\_Rank.\r\nMake\_full\_use\_of\_the\_skills\_and\_direct\_tapping!"
+  - "When\_your\_best\_records\_for\u300CUnison\u300D<space=-0.6em>,\n<space=-0.6em>\u300CPerfect\u300D<space=-0.6em>,\_and\u300CCombo\u300Din\_each\_quest\_reach\r\na\_certain\_value,\_<color=#00FFFF>the\_display\_of\_your\_records\r\n\rchanges</color>.\_Aim\_to\_achieve\_these\_milestones\_in\r\n<space=-0.6em>\u300CExtra\u300Dmode!"
+  - 
+  - "\u3010\u3000AR\_Mode\u3000\u3011\r\nUse\_your\_device's\_AR\_capabilities\_to\_manifest\r\nyour\_Servant\_into\_the\_real\_world.\_By\_moving\r\nyour\_device,\_you\_can\_<color=#00FFFF>enjoy\_your\_Servant's\r\ndance\_from\_various\_distances\_and\_angles</color>."
+  - "\u3010\u3000Step\_1/3:\_Floor\_Detection\u3000\u3011\r\nTo\_recognize\_the\_floor,\_point\_your\_camera\_to\r\n<color=#00FFFF>a\_bright\_place\_where\_the\_walls\_and\_the\_floor\r\nare\_clearly\_distinguishable</color>.\_Once\_detection\r\nsucceeds,\_you'll\_auto-proceed\_to\_Step\_2."
+  - "\u3010\u3000Step\_2/3:\_Adjusting\_Position\_and\_Size\u3000\u3011\r\nA\_Summoning\_Circle\_will\_appear\_on\_the\_floor.\r\n<color=#00FFFF>Slowly\_move</color>\_your\_device\_to\_adjust\_it\_so\_that\r\nit\_appears\_at\_<color=#00FFFF>about\_1/3\_of\_the\_screen\_width</color>.\r\nAfter\_that,\_touch\_it\_to\_proceed\_to\_Step\_3."
+  - "\u3010\u3000Step\_3/3:\_Manifestation\_Conditions\u3000\u3011\r\nIf\_your\_device\_is\_tilted\_too\_much,\_or\_if\_you\_are\r\ntoo\_close\_to\_your\_Servant,\_the\_manifestation\r\nwon't\_work\_correctly.\_In\_that\_case,\_return\_to\r\nStep\_2\_from\u300CCancel\u300Dand\_<color=#00FFFF>make\_adjustments</color>.\r"
+  - 'Even during the dance, if you are too close
+
+    to your Servant or if your device is tilted too
+
+    much, the manifestation won''t work. While
+
+    moving your device, keep adjusting the
+
+    distance and angle to your Servant.'
+  - "\u3010\u3000AR Marker\u3000\u3011\r\nUsing an<color=#00FFFF>\u300CAR Marker\u300D</color>may help with the\r\nmanifestation if the floor can't be detected.\r\nPlease print the\u300CAR Marker\u300Dfrom the\r\n<space=-0.6em>\u300EFGOW\u300Fwebsite and use it during Step 1."
+  tutorialAlign: 0202000002020000020100000201000002010000020100000201000002020000020200000202000002020000020200000201000002010000020100000201000002010000020100000201000002010000020100000201000002010000020100000201000002010000020100000201000002010000020100000201000002010000020100000201000002010000020100000201000002010000020100000201000002010000020100000201000002010000020100000201000002010000020100000201000002010000020100000201000002010000i
+  tutorialTouchIcon: 0000000000000000010101000000000000000000000000000000000000000000000000000000000000000000000000000000000000y
+  tutorialImages:
+  - {fileID: 21300000, guid: 4abcb6222e9005d48b0f9f06f2a25750, type: 2}
+  - {fileID: 21300000, guid: 9d24c7f5b8a25904baef5ec6a53dbbf0, type: 2}
+  - {fileID: 21300000, guid: 5c35c39ccd8c1134ab977a986d1e71cd, type: 2}
+  - {fileID: 21300000, guid: e0929f43cbd03a543bce3082b4742ac3, type: 2}
+  - {fileID: 21300000, guid: 94a5288d3f28ad84c99c0b860c8e4f33, type: 2}
+  - {fileID: 21300000, guid: 78efd9347b9a9d54e9b4cfe7e4de5a67, type: 2}
+  - {fileID: 21300000, guid: bc5cdeac47cb87446a5315c2582f05d5, type: 2}
+  - {fileID: 21300000, guid: b66b772356f1175458fa796dfe6a6410, type: 2}
+  - {fileID: 21300000, guid: 01ba4b29ad541264085c097406cb8812, type: 2}
+  - {fileID: 21300000, guid: f0224e43d0302df4f9467cc073cde546, type: 2}
+  - {fileID: 21300000, guid: 251e21578a88e43489925710d7a92292, type: 2}
+  - {fileID: 21300000, guid: 0fb9b1ddd447fd245883619ddf14cf22, type: 2}
+  - {fileID: 21300000, guid: 96a270143614d3949bc58c41fc0cf08b, type: 2}
+  - {fileID: 21300000, guid: ee6e37d987ce6ac41b100ca0d3b4bbc5, type: 2}
+  - {fileID: 21300000, guid: 3461c05028261e149bac71fb50243d35, type: 2}
+  - {fileID: 21300000, guid: 6861bbfb9bf46e141815a61af105bf6e, type: 2}
+  - {fileID: 21300000, guid: 888d7e82dc25498489d12e59df0c9147, type: 2}
+  - {fileID: 21300000, guid: 98d25166cf558f54e8e8a23527c36b92, type: 2}
+  - {fileID: 21300000, guid: d141944835a4b8e40b891fd7940b69ed, type: 2}
+  - {fileID: 21300000, guid: 7773c63a2f64664498544710ff61b828, type: 2}
+  - {fileID: 21300000, guid: 234af756620295045a82ccba8ef3ba81, type: 2}
+  - {fileID: 21300000, guid: 0599f4bd97e1c424ea9e5a76b4da54ff, type: 2}
+  - {fileID: 21300000, guid: 0ebbd7c3febac914197b5136e1f4c643, type: 2}
+  - {fileID: 21300000, guid: 2c767256b691c8240a9490caafac6f2e, type: 2}
+  - {fileID: 21300000, guid: bd5e7458db9a75c4fb3ba045fedd2d3a, type: 2}
+  - {fileID: 21300000, guid: e1760bf08a6ee734788fd0a196bad7b9, type: 2}
+  - {fileID: 21300000, guid: 57f04f025575e1849bf9e2b3198b9a1b, type: 2}
+  - {fileID: 21300000, guid: 48839d45b08d38d44b29a918732c9a9f, type: 2}
+  - {fileID: 21300000, guid: 7fee64b53adbdba498a4f0f88a8c28f7, type: 2}
+  - {fileID: 21300000, guid: 5fa3480a1e3336c469a133c3b37e3c5c, type: 2}
+  - {fileID: 21300000, guid: b550d179996556842960544c7fda4929, type: 2}
+  - {fileID: 21300000, guid: f39cf2127a58c774786f69b2dfe42117, type: 2}
+  - {fileID: 21300000, guid: f8f537329da28234c927efa3559be30b, type: 2}
+  - {fileID: 21300000, guid: d96852d0ea6c1004fac0c1e7cfe1fb4f, type: 2}
+  - {fileID: 21300000, guid: 5102b46b52e233948a4c6057ae5fec9d, type: 2}
+  - {fileID: 21300000, guid: 3dcd877694ae06a4c8eb9a90b3f45999, type: 2}
+  - {fileID: 21300000, guid: ebc4dce405291eb43baee86cf665a408, type: 2}
+  - {fileID: 21300000, guid: c1bdef9d180a01844b60abeaad5db121, type: 2}
+  - {fileID: 21300000, guid: acdfc8b74010f4744a36cff52861591d, type: 2}
+  - {fileID: 21300000, guid: 4bd7196c888745f4db99bd067886584d, type: 2}
+  - {fileID: 21300000, guid: 85d221cf97d5b2743ba2b677efae7423, type: 2}

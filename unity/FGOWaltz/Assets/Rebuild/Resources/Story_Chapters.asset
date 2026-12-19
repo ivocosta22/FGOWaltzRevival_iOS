@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 146c829b63d364366b8fbf31f54b6ec5, type: 3}
+  m_Name: Story_Chapters
+  m_EditorClassIdentifier: Assembly-CSharp::Rebuild.Data.StoryCatalog
+  scenarioPrefab: {fileID: 0}
+  scenarios: []
+  scenarioBackgrounds: []
+  chapters:
+  - {fileID: 1709254077376921, guid: 9344c05bf850a604191cb013ee2c7339, type: 3}
+  - {fileID: 1709254077376921, guid: ee82925769b8d3043a52f96175497497, type: 3}
+  - {fileID: 1709254077376921, guid: 29313f41e5f61754ab793520fb5a9b77, type: 3}
+  - {fileID: 1709254077376921, guid: 2bc117fc5f5809445af07b0b81ea8767, type: 3}
+  - {fileID: 1709254077376921, guid: 4f3256556ef06f641aae3c4eb2394f3e, type: 3}
+  - {fileID: 1709254077376921, guid: 534a56cfd7928dd46ac9ac2534c40544, type: 3}
+  - {fileID: 1709254077376921, guid: 11592465a1e762a41a813872b4b15699, type: 3}
+  - {fileID: 1709254077376921, guid: 451b6f15b8fcab84c8880b5ea765137b, type: 3}
+  - {fileID: 1709254077376921, guid: 0aa5f23ce85d6ba449e0712b3505a60e, type: 3}
+  - {fileID: 1709254077376921, guid: 42c731a264b498f40a6ba251d55a8200, type: 3}
+  selectGenderPrefab: {fileID: 0}
+  nameEntryPrefab: {fileID: 0}
+  birthdayEntryPrefab: {fileID: 0}
+  tutorialPagePrefab: {fileID: 0}
+  tutorialMaskPrefab: {fileID: 0}
+  tutorialSteps: 
+  tutorialTexts: []
+  tutorialAlign: 
+  tutorialTouchIcon: 
+  tutorialImages: []

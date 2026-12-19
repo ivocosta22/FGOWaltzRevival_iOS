@@ -1,0 +1,30 @@
+# Only the rebuild's own code and tools are tracked. All the game's data is in
+# unity/FGOWaltz/Assets/GameData (local only: see README.md, "Requirements").
+/*
+!/.gitignore
+!/README.md
+!/tools/
+!/unity/
+
+/tools/__pycache__/
+
+/unity/*
+!/unity/FGOWaltz/
+/unity/FGOWaltz/*
+!/unity/FGOWaltz/Assets/
+!/unity/FGOWaltz/Packages/
+!/unity/FGOWaltz/ProjectSettings/
+
+/unity/FGOWaltz/Assets/GameData/
+/unity/FGOWaltz/Assets/GameData.meta
+# filled from GameData at build time
+/unity/FGOWaltz/Assets/StreamingAssets/
+/unity/FGOWaltz/Assets/StreamingAssets.meta
+# created empty by Unity during builds
+/unity/FGOWaltz/Assets/Resources/
+/unity/FGOWaltz/Assets/Resources.meta
+# optional modules installed from outside the repository
+/unity/FGOWaltz/Assets/Modules/
+/unity/FGOWaltz/Assets/Modules.meta
+
+.DS_Store

@@ -1,0 +1,40 @@
+namespace Dress.Core.SceneManagement
+{
+	public enum SceneHandle
+	{
+		DebugMenuTop = 0,
+		DebugMenuStageEdit = 1,
+		DebugMenuModelViewer = 2,
+		DebugMenuDanceViewerTop = 3,
+		DebugMenuDanceViewerSequence = 4,
+		DebugMenuSoundPlayer = 5,
+		DebugMenuInputTest = 6,
+		DebugMenuLoadTest = 7,
+		DebugMenuHome = 8,
+		DebugMenuSaveDataTest = 9,
+		DebugMenuPostProcessTest = 10,
+		DebugMenuPostProcessTest2 = 11,
+		DebugMenuServerTest = 12,
+		DebugMenuWebViewTest = 13,
+		DebugMenuSaveDataEditTop = 14,
+		DebugMenuUserDataEdit = 15,
+		DebugMenuQuestDataEdit = 16,
+		DebugMenuDebugSetting = 17,
+		DebugMenuMeetTest = 18,
+		Invalid = 100,
+		Boot = 200,
+		Dance = 1000,
+		DanceProgram = 1001,
+		Title = 1002,
+		MasterProfileFirst = 1003,
+		Home = 1004,
+		Title2 = 1005,
+		GameOption = 1006,
+		VersionCheck = 1007,
+		EndRoll = 1008,
+		Splash = 1009,
+		DanceAR = 1010,
+		DanceSemiAR = 1011,
+		DanceARImage = 1012
+	}
+}

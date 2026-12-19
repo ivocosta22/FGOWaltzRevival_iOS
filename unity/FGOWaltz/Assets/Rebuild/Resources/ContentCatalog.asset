@@ -1,0 +1,634 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b383056f8ad042f0a361ee4923dd07d, type: 3}
+  m_Name: ContentCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::Rebuild.Data.ContentCatalog
+  songs:
+  - songId: 1
+    clip: {fileID: 8300000, guid: 6212a61e60b664ba28d3ef2d0b44cee7, type: 3}
+    anim: {fileID: 11400000, guid: 09835ec107ad0d14fba73551827cf743, type: 2}
+    animAltria: {fileID: 11400000, guid: 20dccdb1c6d52ac4baf7f33e3c66d842, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 89940936b21a5a04584cd1b36dc5b029, type: 3}
+    - {fileID: 4900000, guid: 4e8bf9eb1bd98f94794ac8a8f58beb38, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 040befcf4b72a4f4dae6df4d64a8646a, type: 3}
+    - {fileID: 8300000, guid: 31f1e34777fa947dd9ead5263ad53f1c, type: 3}
+  - songId: 2
+    clip: {fileID: 8300000, guid: b6bfa8acb94d44c24b99098aa5aa4883, type: 3}
+    anim: {fileID: 11400000, guid: 6552bd2141fcf4b49a4616ca00cea6bb, type: 2}
+    animAltria: {fileID: 11400000, guid: acb8ea11ea373784c929fe9be75d10b4, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: febcde0706fe61c40ab974bee9a40ff7, type: 3}
+    - {fileID: 4900000, guid: 78579fb307076bc4482a6eccbbeb77b7, type: 3}
+    versions:
+    - {fileID: 8300000, guid: c2dfcd62633c64f17b08d848e632ed12, type: 3}
+    - {fileID: 8300000, guid: d61698937447f49118ba9dd0f8a175d7, type: 3}
+  - songId: 3
+    clip: {fileID: 8300000, guid: 1dbaca8476a1440e1bb9f2be333f28f4, type: 3}
+    anim: {fileID: 11400000, guid: 0efc2e0859357d240beac8adf1c245ec, type: 2}
+    animAltria: {fileID: 11400000, guid: 53baedf5935810840aded5fa6d5c8c6d, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 5819fe00f1ea0c44086f4345a8a18ef5, type: 3}
+    - {fileID: 4900000, guid: 7afbcbd3702ac814d90688e77ff88c24, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 102aeece582584af083ca213791054b6, type: 3}
+    - {fileID: 8300000, guid: f6278c7f2141a4d499bb013c7a792775, type: 3}
+  - songId: 4
+    clip: {fileID: 8300000, guid: fc21dcc0de2df448faf9bab003437fe4, type: 3}
+    anim: {fileID: 11400000, guid: 643d165d143a4ab4c975ad47792d18a0, type: 2}
+    animAltria: {fileID: 11400000, guid: 56f6c2c158b73f341ac32c02be9b0f57, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: d0a2484dbefc9b9458213c7a796d402c, type: 3}
+    - {fileID: 4900000, guid: bc0f39af4968fd64c98aa529d42ec291, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 3c3feb74f76cd41d5ae9968c685043cb, type: 3}
+    - {fileID: 8300000, guid: afc5e975b99e54da7b19aa3b7cf2e128, type: 3}
+  - songId: 5
+    clip: {fileID: 8300000, guid: 52da4c3714b974efaa4484ff40790149, type: 3}
+    anim: {fileID: 11400000, guid: 3489fc70e60bce44e8d3fb0a7f0de864, type: 2}
+    animAltria: {fileID: 11400000, guid: 3c5573c69ad39d147ab22843c4a69f79, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 3d59d1805cc72b24ab1719e55399a73f, type: 3}
+    - {fileID: 4900000, guid: 4581e58ea1786b94fae1b3aff332034a, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 0285d74d8ae1b42818b80d7fa4a5a99a, type: 3}
+    - {fileID: 8300000, guid: 02d5b5a3b4d2d448da361bb494deca53, type: 3}
+  - songId: 6
+    clip: {fileID: 8300000, guid: 7b08f5632df884978b182cfa02fdc2a4, type: 3}
+    anim: {fileID: 11400000, guid: 93a103da02512f24f96faf3597c12266, type: 2}
+    animAltria: {fileID: 11400000, guid: 7cb892099b7aa624aaf914fbeefaabfa, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 68eb7e8ac8569144bb6bdc84e42cd11a, type: 3}
+    - {fileID: 4900000, guid: 6255b0670767f5e4c974e88c1e47003b, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 3dd4584b7a6a841d09a48658df9e9e1c, type: 3}
+    - {fileID: 8300000, guid: 2f370d5adafed4dd78ac714c490f12de, type: 3}
+  - songId: 7
+    clip: {fileID: 8300000, guid: 43000edcd3a614d1fa215d8d4dd246f9, type: 3}
+    anim: {fileID: 11400000, guid: 5384ca977a2da2c4a9223b63a21f1b1d, type: 2}
+    animAltria: {fileID: 11400000, guid: 4a1a2de2b66e3ec4e90d96a95033be9f, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 8943a6d0f8870f941988f2ac279f46e0, type: 3}
+    - {fileID: 4900000, guid: f56c1c74dd437fe4bb64ebe4954e5326, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 3e2104bc41bc948b281dfa959868ecd3, type: 3}
+    - {fileID: 8300000, guid: 47206c4663c604b60944648fe5da115f, type: 3}
+  - songId: 8
+    clip: {fileID: 8300000, guid: be2b72f2e156d4ca8beffcd0a3102ebc, type: 3}
+    anim: {fileID: 11400000, guid: 7c97850372d44c74d8ab4e41515cdcb6, type: 2}
+    animAltria: {fileID: 11400000, guid: bb0935be4126a37418993c8a75e6dbbc, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 67909e3c2a634de42ab4526fc3b21f31, type: 3}
+    - {fileID: 4900000, guid: fd602c8acf0ab2e47a2fd1db60a28ee2, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 097ccd6f960fc4ab5a63327e2d95e406, type: 3}
+    - {fileID: 8300000, guid: 2beb8710de83b4f9b9afb92c05f6c702, type: 3}
+  - songId: 9
+    clip: {fileID: 8300000, guid: 4cd093192d760445eb0ebf4d2b01261b, type: 3}
+    anim: {fileID: 11400000, guid: 52993d621363db34ca78cedcfde71c7a, type: 2}
+    animAltria: {fileID: 11400000, guid: 07c9ccecb464f8f40a88050165879693, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: e0785773144460c4080c03172249c130, type: 3}
+    - {fileID: 4900000, guid: 408ee4bb009e3294ca5d0809b692101d, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 021fed86bad9544bd91d934c3bda16d6, type: 3}
+    - {fileID: 8300000, guid: bd76a74e05cb444388965cc9381d32da, type: 3}
+  - songId: 10
+    clip: {fileID: 8300000, guid: 2096d9fc002f64a49ab7361f11a9c506, type: 3}
+    anim: {fileID: 11400000, guid: 181f232ba7eb1ca438253f593ac4f02d, type: 2}
+    animAltria: {fileID: 11400000, guid: d447e28188ebd0c49aea996ae70a8b45, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: b0e540fe49e14a1439a230de2cfc43af, type: 3}
+    - {fileID: 4900000, guid: d67be02d23214d940a6aafe54188ce6c, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 30412803144ee458bb44814adfa40448, type: 3}
+    - {fileID: 8300000, guid: 0383550ce4ed14450a7f5cfc8faf1899, type: 3}
+  - songId: 11
+    clip: {fileID: 8300000, guid: 89c1f052ead3c4bff8a0249d8287dd3c, type: 3}
+    anim: {fileID: 11400000, guid: 9c03e44d701970b44bfb50e2f5bc810c, type: 2}
+    animAltria: {fileID: 11400000, guid: 0a80f10c6cea2d94f9cbd4a43d9bbbf2, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: f25cc2be263cbd3408faaf277bd5617c, type: 3}
+    - {fileID: 4900000, guid: 7056f1fdf60f9a94eafd6f0401028130, type: 3}
+    versions:
+    - {fileID: 8300000, guid: fe4209610f83e4abdb4af0431e33190b, type: 3}
+    - {fileID: 8300000, guid: c4da45d79c4414e039cc823f92cdb9aa, type: 3}
+  - songId: 12
+    clip: {fileID: 8300000, guid: c78f0ebbdf0cb4fc68e7e540a7d16fd3, type: 3}
+    anim: {fileID: 11400000, guid: 798dd80d46e9bec4a821d951e6433922, type: 2}
+    animAltria: {fileID: 11400000, guid: ead5aeb2bdd5fd64583909e8fff7edd3, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 9c9c8dd70f34b184ea5d502da8817258, type: 3}
+    - {fileID: 4900000, guid: 10c8da29c182a1b42966ed3a1fb6fe42, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 7b3cf7050db9244219011d0e78563b6f, type: 3}
+    - {fileID: 8300000, guid: 40b8fee4fa9ef4b0ba90333a8d020bf6, type: 3}
+  - songId: 13
+    clip: {fileID: 8300000, guid: c91e2058e15a2457f87f1ae2c291e939, type: 3}
+    anim: {fileID: 11400000, guid: 52413f9aabfc48e42b946d6211de4690, type: 2}
+    animAltria: {fileID: 11400000, guid: ea687d36d021e0e448b807be3dccd951, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 5888ec7e16779cf4aa35ec15a2c39d72, type: 3}
+    - {fileID: 4900000, guid: e4aad5ba51d7f284ea03f9f86ab200e5, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 6e5020e3dc839487ab8ba563f18c8d21, type: 3}
+    - {fileID: 8300000, guid: 5bcfbc47713d148e0830afc83d4740f4, type: 3}
+  - songId: 14
+    clip: {fileID: 8300000, guid: 1cd291acb0d36436a9b0f3816b85d8f5, type: 3}
+    anim: {fileID: 11400000, guid: c60d8796c89f4f54e868abb75df7ad56, type: 2}
+    animAltria: {fileID: 11400000, guid: f60f5898aa27f0047aa2362a3e9d7d51, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: f1f55d4b062ea604591c38ff2d9424aa, type: 3}
+    - {fileID: 4900000, guid: c0666fb22b2371a469dd1c27c84c958d, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 2f33d0470ea854ce590a131312762311, type: 3}
+    - {fileID: 8300000, guid: 7f51477a96bc44bfe9eac72971893eb9, type: 3}
+  - songId: 15
+    clip: {fileID: 8300000, guid: 9930cea57962d47f985ad343bb34c8e8, type: 3}
+    anim: {fileID: 11400000, guid: c0978df77bf2aa1498a59ee1d4bcf27f, type: 2}
+    animAltria: {fileID: 11400000, guid: 5e6820e4e4aab2e499195084893b1730, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 4f2d6b4def39c2f4789b8fdcbfc2063f, type: 3}
+    - {fileID: 4900000, guid: cd0e174083e165e48b629ff1e025400c, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 48e913e6ec1844860be9470941ef3ebc, type: 3}
+    - {fileID: 8300000, guid: 2004f18fdb3b94e1792ade4850d06b09, type: 3}
+  - songId: 16
+    clip: {fileID: 8300000, guid: 6d82e74dedf2049ab82a621427368289, type: 3}
+    anim: {fileID: 11400000, guid: 97e64ea010e36bb4cb3d647251e4eb60, type: 2}
+    animAltria: {fileID: 11400000, guid: 3764aeb3ae1793843b7105ec294a8666, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 13ff419af61f73c44acbb026c4bef7ac, type: 3}
+    - {fileID: 4900000, guid: 724f287f6ec364e44a99b3015acda32a, type: 3}
+    versions:
+    - {fileID: 8300000, guid: b5fe613f7368d46dd99c29756a698e22, type: 3}
+    - {fileID: 8300000, guid: 8de66da2bacf04d8eb9ebe9303120e61, type: 3}
+  - songId: 17
+    clip: {fileID: 8300000, guid: 6462ecc1b3f1a49c1894c50d2406502c, type: 3}
+    anim: {fileID: 11400000, guid: 62d5970ff62794a4c912d15b37879325, type: 2}
+    animAltria: {fileID: 11400000, guid: ae7284a420d22544f914d5246196b16d, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 48472e4998fdd7f4a8c8c31d96c98b10, type: 3}
+    - {fileID: 4900000, guid: e677e898775e66743b020bad8b7cbc37, type: 3}
+    versions:
+    - {fileID: 8300000, guid: eb83e244efbe644d5b054f54f396bd82, type: 3}
+    - {fileID: 8300000, guid: 5a94b410c52fa4c84bb95f7d75d2511e, type: 3}
+  - songId: 18
+    clip: {fileID: 8300000, guid: 256b60561ea31416799b4dff173fa2d8, type: 3}
+    anim: {fileID: 11400000, guid: 7d6e44d26769176448dd4b7da6a603bc, type: 2}
+    animAltria: {fileID: 11400000, guid: 371f96715cf74f843995d236a458014b, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 3d856349f24b0cf4a94941e11e98b954, type: 3}
+    - {fileID: 4900000, guid: 0b312d44b04e08d4d9bb1d321c76f4a9, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 8d5866c6e8f8e402f9a4738ca581d280, type: 3}
+    - {fileID: 8300000, guid: cbcabacf8217145b1b8334cf400743cd, type: 3}
+  - songId: 19
+    clip: {fileID: 8300000, guid: 958e527a3b1f94dee82564f3a82f01ce, type: 3}
+    anim: {fileID: 11400000, guid: 88993a6820b681249bab18fbc2d5cfb0, type: 2}
+    animAltria: {fileID: 11400000, guid: 9d8d84aa1419bb64da577a2cf424ef2c, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 9ec1ccf588d1cd8408dc1764940ecc20, type: 3}
+    - {fileID: 4900000, guid: 4dedc5156300ad34d97cd199bbf7ec7a, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 7d1fe44710afe4aecba9e7a2fb374296, type: 3}
+    - {fileID: 8300000, guid: abe55327c66834add94eac268c740b29, type: 3}
+  - songId: 20
+    clip: {fileID: 8300000, guid: b8667f2273d234998a3413750d8383c3, type: 3}
+    anim: {fileID: 11400000, guid: 16633c55839be5b48b2d2b4eed16aff5, type: 2}
+    animAltria: {fileID: 11400000, guid: 3a08da19586546242b8c63bab502ae05, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 53d4c946539024048b6988f9be335390, type: 3}
+    - {fileID: 4900000, guid: c6792228d0ca12a4a97dac9eb35f2a2e, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 915a2d0d652774818b15fb63bd71ea7d, type: 3}
+    - {fileID: 8300000, guid: 6d24d86e1a16146d7aa110ab7463d420, type: 3}
+  - songId: 21
+    clip: {fileID: 8300000, guid: 814bf504c5e4b4d0c85b4974c7175488, type: 3}
+    anim: {fileID: 11400000, guid: f5ca1a50b4c721c4a890bde472862d0c, type: 2}
+    animAltria: {fileID: 11400000, guid: 42c7ad9b1fdd9124c8c14b999c76fbcf, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 81d18633bd431aa47a59ba0928c99e19, type: 3}
+    - {fileID: 4900000, guid: 8d37567917fc61a40aa6b1157fb97d80, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 70f9efd4a3931431299828e7b24bd02a, type: 3}
+    - {fileID: 8300000, guid: 18cdc9f40fbe74dfba1710c106aae722, type: 3}
+  - songId: 22
+    clip: {fileID: 8300000, guid: 8d12d766540954e2296d2111f498779f, type: 3}
+    anim: {fileID: 11400000, guid: f2e8b792d2bc68f4eab391516aed1f67, type: 2}
+    animAltria: {fileID: 11400000, guid: cf1ba91ab57a3c54ba37232ecf322117, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 336ec82263ff63a44af0caccecb2a5c9, type: 3}
+    - {fileID: 4900000, guid: 0e6685549f1d9dd478467defb5e9d87d, type: 3}
+    versions:
+    - {fileID: 8300000, guid: 0ff88cb5129a6423b975fdb83905bb95, type: 3}
+    - {fileID: 8300000, guid: ea1b8c814b83440b3b0242aa0324cc1d, type: 3}
+  - songId: 23
+    clip: {fileID: 8300000, guid: d9d91d0368dcf4e3ab19508f384fd2c6, type: 3}
+    anim: {fileID: 11400000, guid: b602d5cff947666409c29380a4efa4ef, type: 2}
+    animAltria: {fileID: 11400000, guid: ee4ef33f7a892ad4b8c50f93e4de94b4, type: 2}
+    charts:
+    - {fileID: 0}
+    - {fileID: 4900000, guid: 6444beb0f1a4cfb4e8884c55e92372c5, type: 3}
+    - {fileID: 0}
+    versions:
+    - {fileID: 0}
+    - {fileID: 0}
+  maps:
+  - mapId: Bnd01_1
+    scene: Bnd011
+    setting: {fileID: 11400000, guid: d948cf325784ef5408b993b685befd05, type: 2}
+    standSetting: {fileID: 11400000, guid: 6be5d4c3f51885441a14669a6cdc1e7a, type: 2}
+  - mapId: Bnd01_2
+    scene: Bnd012
+    setting: {fileID: 11400000, guid: 0854c0f4edf7bef449a5284ed3ae27d9, type: 2}
+    standSetting: {fileID: 11400000, guid: 88ea8601fb8f0324b9c743321845b2d7, type: 2}
+  - mapId: Bnd01_3
+    scene: Bnd013
+    setting: {fileID: 11400000, guid: f93f2e726a5e6f041b68a9953e5bb075, type: 2}
+    standSetting: {fileID: 11400000, guid: 4ad393112373d354e91a65d9cc60056b, type: 2}
+  - mapId: Bnd02_1
+    scene: Bnd021
+    setting: {fileID: 11400000, guid: a26c7e8604482f84f9824509198e3727, type: 2}
+    standSetting: {fileID: 0}
+  - mapId: Bnd02_2
+    scene: Bnd022
+    setting: {fileID: 11400000, guid: 1af52fa2202efbd4c8fc9789080f5171, type: 2}
+    standSetting: {fileID: 0}
+  - mapId: Bnd02_3
+    scene: Bnd023
+    setting: {fileID: 11400000, guid: 76657dddb0aee3f4981272cddc5e8762, type: 2}
+    standSetting: {fileID: 0}
+  - mapId: Bnd03_1
+    scene: Bnd031
+    setting: {fileID: 11400000, guid: 4667499f25969e24dbf7bfbb1e35c511, type: 2}
+    standSetting: {fileID: 0}
+  - mapId: Bnd04_1
+    scene: Bnd041
+    setting: {fileID: 11400000, guid: 1f6a42dac66cf5442aabbb0acc5838f6, type: 2}
+    standSetting: {fileID: 0}
+  - mapId: Bnd90_1
+    scene: Bnd901
+    setting: {fileID: 11400000, guid: 17bddc0749202734ea160f69af49b632, type: 2}
+    standSetting: {fileID: 0}
+  dresses:
+  - id: Ch001_0001
+    prefab: {fileID: 1709254077376921, guid: d43ac88263bfb204689be2cc6b1508f2, type: 3}
+    icon: {fileID: 21300000, guid: ded678cb16af3b94db23de69fb4acafb, type: 2}
+    ingameIcon: {fileID: 21300000, guid: 816cb6a41fb93344fb4f4262cb771d2b, type: 2}
+    bannerIcon: {fileID: 21300000, guid: c9c36b5911e947f4ab36a256c884bbb5, type: 2}
+  - id: Ch001_0002
+    prefab: {fileID: 1709254077376921, guid: 5a82c8df2ab750f4fae9e2c996f20e7c, type: 3}
+    icon: {fileID: 21300000, guid: a3864c5190e641146b76c4ac58bffb0f, type: 2}
+    ingameIcon: {fileID: 21300000, guid: d6c15bfeb58b82e44b9e3a56f07811fb, type: 2}
+    bannerIcon: {fileID: 21300000, guid: f7c77e1bf7be6f7449688b8b625385f7, type: 2}
+  - id: Ch001_0003
+    prefab: {fileID: 1709254077376921, guid: 52cb4e2f2cfb3f1418551c0ef9924eaa, type: 3}
+    icon: {fileID: 21300000, guid: c7b1768e7a2637647b254a32595fb922, type: 2}
+    ingameIcon: {fileID: 21300000, guid: 546ee00764df61c46b4ce5492118e4e6, type: 2}
+    bannerIcon: {fileID: 21300000, guid: 3d51f9cc3c0f7f3429c1ef4e9b6a7832, type: 2}
+  - id: Ch001_1005
+    prefab: {fileID: 1709254077376921, guid: 52d212c2d5379bd43b06f58dc642d323, type: 3}
+    icon: {fileID: 21300000, guid: 759d48cb067b44841b4f7b7e3c99335d, type: 2}
+    ingameIcon: {fileID: 21300000, guid: e9e4e64aa940ab540b67515b9b083d2c, type: 2}
+    bannerIcon: {fileID: 21300000, guid: 01634c555b7b17a4183c4166cf63a32d, type: 2}
+  - id: Ch001_1006
+    prefab: {fileID: 1709254077376921, guid: 01be3ca4e895ebb419bd0c090e22bad7, type: 3}
+    icon: {fileID: 21300000, guid: c50d4c60c3b8c3541a25539167a4723b, type: 2}
+    ingameIcon: {fileID: 21300000, guid: 28a60b31ad2e3be4f946887dfb44ac51, type: 2}
+    bannerIcon: {fileID: 21300000, guid: 6afbe23d15c8ea14fb9ccc4183f90de1, type: 2}
+  - id: Ch001_1007
+    prefab: {fileID: 1709254077376921, guid: 8c794168a43c5244e891afea3420ca58, type: 3}
+    icon: {fileID: 21300000, guid: 8e7495b3007db6340ac6d8c150451cce, type: 2}
+    ingameIcon: {fileID: 21300000, guid: 7d4e0d4337623684ebe9c99eed944b4c, type: 2}
+    bannerIcon: {fileID: 21300000, guid: 1dff3c08b41111148ba8f2050ede2d7e, type: 2}
+  - id: Ch001_1008
+    prefab: {fileID: 1709254077376921, guid: 2ac279d56b1415d48ad0d648a011370d, type: 3}
+    icon: {fileID: 21300000, guid: d479b5fda0348a249b75a3a3a16f388e, type: 2}
+    ingameIcon: {fileID: 21300000, guid: 94065c95011b97343988db6212c288d8, type: 2}
+    bannerIcon: {fileID: 21300000, guid: cfa2fd107544eaa4a9ce897c11b8d908, type: 2}
+  - id: Ch001_1009
+    prefab: {fileID: 1709254077376921, guid: 7b392fd3a265f534e91a69b46c56d7e1, type: 3}
+    icon: {fileID: 21300000, guid: 9d0705434a99718478ca72c1e7a6f183, type: 2}
+    ingameIcon: {fileID: 21300000, guid: e407b68a41e6f1d40b2e80d788eba63b, type: 2}
+    bannerIcon: {fileID: 21300000, guid: a7c4a1425cca35a469feb605aac98245, type: 2}
+  - id: Ch001_1010
+    prefab: {fileID: 1709254077376921, guid: c80e06507c46c9640bfc3fda25c11cff, type: 3}
+    icon: {fileID: 21300000, guid: a8810fd91f590fd42b447a70266d841f, type: 2}
+    ingameIcon: {fileID: 21300000, guid: 4fd36facf05943c4880cfb9420f9f3b5, type: 2}
+    bannerIcon: {fileID: 21300000, guid: ad7328404ccb5174aa1e13081f1ada5e, type: 2}
+  - id: Ch001_1011
+    prefab: {fileID: 1709254077376921, guid: a9531c267bacc8948b6a40041397d5c1, type: 3}
+    icon: {fileID: 21300000, guid: c8e8c07feedec7a47a9f0bb67cd619b4, type: 2}
+    ingameIcon: {fileID: 21300000, guid: 579f5c889b10f9f4c92a9b773bfb4e89, type: 2}
+    bannerIcon: {fileID: 21300000, guid: 0211d69bfcb62d74aaac971cd73eeb5d, type: 2}
+  - id: Ch001_1012
+    prefab: {fileID: 1709254077376921, guid: 151bd0c1c5d941b418aeeadc4fa1f3bc, type: 3}
+    icon: {fileID: 21300000, guid: d650af76f0209b14686a8445821f5e23, type: 2}
+    ingameIcon: {fileID: 21300000, guid: 4b9f4cd2222d9fd479282d3a28f2e1d8, type: 2}
+    bannerIcon: {fileID: 21300000, guid: 7f90bddf9df7c98409ee7a44ec3ecd57, type: 2}
+  - id: Ch001_1013
+    prefab: {fileID: 1709254077376921, guid: c65b1de31e1a5cd4ba27a29b27953dde, type: 3}
+    icon: {fileID: 21300000, guid: 51b0ac9a7683a904e835fb542da8491b, type: 2}
+    ingameIcon: {fileID: 21300000, guid: aacb9d87c5333cd4cbce7b6e0e56870f, type: 2}
+    bannerIcon: {fileID: 21300000, guid: a6b42d2eed594de469d1a4e341696c0e, type: 2}
+  - id: Ch001_1014
+    prefab: {fileID: 1709254077376921, guid: 69bc56d0b16046a4b9eb9ec65d7e9cf9, type: 3}
+    icon: {fileID: 21300000, guid: c19e802462a47ba4095386dc76cfa183, type: 2}
+    ingameIcon: {fileID: 21300000, guid: 550256cc6b615304d801b4e53ba4da00, type: 2}
+    bannerIcon: {fileID: 21300000, guid: 6beae35775a0e4a4487fee469452b324, type: 2}
+  - id: Ch001_1015
+    prefab: {fileID: 1709254077376921, guid: 2809fe2aa040d15418182695198d17a3, type: 3}
+    icon: {fileID: 21300000, guid: 65d87fb403d3f764a8af0372586ab37c, type: 2}
+    ingameIcon: {fileID: 21300000, guid: 7d3871d2d9f7c1b42b71b64e700d68a9, type: 2}
+    bannerIcon: {fileID: 21300000, guid: d6afea03b5c3976488212efd6152dbfe, type: 2}
+  - id: Ch001_1016
+    prefab: {fileID: 1709254077376921, guid: b0af68966e46e364ba4d6d98a82e6e8d, type: 3}
+    icon: {fileID: 21300000, guid: ac1f75d350636b14c94c0e8696e94bf3, type: 2}
+    ingameIcon: {fileID: 21300000, guid: 36b7e2a429aa12f4cb8ee7f75a500e6c, type: 2}
+    bannerIcon: {fileID: 21300000, guid: f9fbdf45bd0c392449105213b1014f50, type: 2}
+  - id: Ch001_1017
+    prefab: {fileID: 1709254077376921, guid: a08812190a73e994b8858e6d2463ec59, type: 3}
+    icon: {fileID: 21300000, guid: aae49e4fdb554a447aa9da49f71df41f, type: 2}
+    ingameIcon: {fileID: 21300000, guid: 819bb09d86025e743a41713679c54b81, type: 2}
+    bannerIcon: {fileID: 21300000, guid: 30d130b8ebe116945a29221588f673cc, type: 2}
+  - id: Ch001_1018
+    prefab: {fileID: 1709254077376921, guid: 202c2fd734fe11247a8495e73f06e337, type: 3}
+    icon: {fileID: 21300000, guid: 1bf0770a47c44934483110fa2071f822, type: 2}
+    ingameIcon: {fileID: 21300000, guid: 9440937f8e215654584d2d1e8c6f2c35, type: 2}
+    bannerIcon: {fileID: 21300000, guid: bbb484955c17faf42a31fc9e5f6a7922, type: 2}
+  - id: Ch001_1019
+    prefab: {fileID: 1709254077376921, guid: de43ea03f57239f478e0151fd5cb3146, type: 3}
+    icon: {fileID: 21300000, guid: faa2db6c57f59e34f879b269585f4800, type: 2}
+    ingameIcon: {fileID: 21300000, guid: 5d9a127fb21d192438a248f936d643c1, type: 2}
+    bannerIcon: {fileID: 21300000, guid: 381146f4ee1840e408b8c8311eb865ae, type: 2}
+  - id: Ch002_0001
+    prefab: {fileID: 1709254077376921, guid: 460513eb95cced6409d8a55a3070e216, type: 3}
+    icon: {fileID: 21300000, guid: b9588eb1337faf64c9b7b7c7367f0e9e, type: 2}
+    ingameIcon: {fileID: 21300000, guid: d738e8d4a856b9943b86fa14b69f9d02, type: 2}
+    bannerIcon: {fileID: 21300000, guid: 36917324d0f54334ea991bdbb0ca4b45, type: 2}
+  - id: Ch002_0002
+    prefab: {fileID: 1709254077376921, guid: 7a8fcd3533c539f40ad80dd3d7e9c6ef, type: 3}
+    icon: {fileID: 21300000, guid: 274f17543fcb35e4e8be7054ea1bbf28, type: 2}
+    ingameIcon: {fileID: 21300000, guid: 8f76a9fa5295c7642b569024967a07ce, type: 2}
+    bannerIcon: {fileID: 21300000, guid: 9936141dff437594e99525d26cf6c3c6, type: 2}
+  - id: Ch002_0003
+    prefab: {fileID: 1709254077376921, guid: be002e71b004a0b41b117c8b1b6b4548, type: 3}
+    icon: {fileID: 21300000, guid: 06e99e7f4a8879940814b398fd9a5d57, type: 2}
+    ingameIcon: {fileID: 21300000, guid: 8757d36426be347439e0d7068c83eb33, type: 2}
+    bannerIcon: {fileID: 21300000, guid: 0851f51027daa7b4a96c357c5ce13afa, type: 2}
+  - id: Ch002_0004
+    prefab: {fileID: 1709254077376921, guid: 42216d32e88eb9c498ed9233cbbad1c0, type: 3}
+    icon: {fileID: 21300000, guid: 9505d6d7f0514144e9f11a413f7b41c9, type: 2}
+    ingameIcon: {fileID: 21300000, guid: aea196c7b6e6dda4795d8188bf73600b, type: 2}
+    bannerIcon: {fileID: 21300000, guid: 60dc2a461fa56e645b568e99e9b80ddd, type: 2}
+  - id: Ch003_0001
+    prefab: {fileID: 1709254077376921, guid: e487bc2eb8c4ae54698d5156d769d5b5, type: 3}
+    icon: {fileID: 0}
+    ingameIcon: {fileID: 0}
+    bannerIcon: {fileID: 0}
+  - id: Ch004_0001
+    prefab: {fileID: 1709254077376921, guid: 314920863ad8af545918c618d42daa21, type: 3}
+    icon: {fileID: 0}
+    ingameIcon: {fileID: 0}
+    bannerIcon: {fileID: 0}
+  globalSetting: {fileID: 11400000, guid: 0e869baa665e5b249b65fa2c07964298, type: 2}
+  ringSprite: {fileID: 21300000, guid: 6875b5fb3e2db9041a1ead3cb3590c97, type: 2}
+  orbSprite: {fileID: 21300000, guid: ba922a48ad88d2a4397c8aca3acc37d3, type: 2}
+  ringMaterial: {fileID: 2100000, guid: b42da75704f170341be82fecdd7a4037, type: 2}
+  orbMaterial: {fileID: 2100000, guid: 7f9158fe21d579c41ac6975d10b4dc2e, type: 2}
+  resultPrefab: {fileID: 1709254077376921, guid: 14ee55e832df4344c899434078a1a07e, type: 3}
+  dressChangeStartFx: {fileID: 1709254077376921, guid: 8443d4bfda54d9d4bbdd158e5600f4f0, type: 3}
+  dressChangeEndFx: {fileID: 1709254077376921, guid: 23eca3f26ed3ab045a82599d1f127013, type: 3}
+  hitEffects:
+  - {fileID: 1709254077376921, guid: bd3c6ea6b5c517b4997d1f0047cced18, type: 3}
+  - {fileID: 1709254077376921, guid: 4bbf3cc17bbaaf747a681d2bd9f027b1, type: 3}
+  - {fileID: 1709254077376921, guid: 17b67f901a3673140be53097e548d017, type: 3}
+  - {fileID: 1709254077376921, guid: 9d9c0cf7195e556418983211ad6242b2, type: 3}
+  - {fileID: 1709254077376921, guid: 053b7348b8b62904690460380bf80385, type: 3}
+  - {fileID: 1709254077376921, guid: f7d5fd479b713d243bd715049173a447, type: 3}
+  - {fileID: 1709254077376921, guid: 08a0346905bafc64dab01ee90f26d28d, type: 3}
+  - {fileID: 1709254077376921, guid: 205e4a2d7597cc144829f669c67334cf, type: 3}
+  - {fileID: 1709254077376921, guid: 8fa5caa48e4c3c34cbb706710254f65e, type: 3}
+  - {fileID: 1709254077376921, guid: 16ea1840847b6b943b722b15d306f560, type: 3}
+  - {fileID: 1709254077376921, guid: 3a9c9b88f77aa3a4882257e47ae5f22e, type: 3}
+  - {fileID: 1709254077376921, guid: 9aed8d1c9bced994e841cc1842e15cb8, type: 3}
+  - {fileID: 1709254077376921, guid: 53e8cef398d91bd4791b01836120d153, type: 3}
+  - {fileID: 1709254077376921, guid: 7950b6f7e7060864989b21d68973dd61, type: 3}
+  - {fileID: 1709254077376921, guid: 7f72bea6eacadab40b6abc3878349a5f, type: 3}
+  - {fileID: 1709254077376921, guid: 14c1ce6d86b25ff40a90a64dab579f56, type: 3}
+  - {fileID: 1709254077376921, guid: 3309d6dd79b8f074e90e36ef8449eb6f, type: 3}
+  - {fileID: 1709254077376921, guid: 2085530d9ee2c0949ad4847dc02d0e7f, type: 3}
+  dressSkills:
+  - {fileID: 11400000, guid: f2ec2d4c5b7283145acf77245f8bb34a, type: 2}
+  - {fileID: 11400000, guid: 165ba4abb36419b458fa14dcb5c2d7af, type: 2}
+  - {fileID: 11400000, guid: e980a417abaf30c4daaebea430c58426, type: 2}
+  ringSpriteSkill: {fileID: 21300000, guid: 49e11e20a34259644b3fa4eb7a1c0c9a, type: 2}
+  orbSpriteSkill: {fileID: 21300000, guid: 1e08b65150a411a4fa2c67089ec1879b, type: 2}
+  skillHitEffect: {fileID: 1709254077376921, guid: 86f196e27a08f854a92a307b13a34301, type: 3}
+  skillHitScreenEffect: {fileID: 1709254077376921, guid: 8e0e63d028c8efc41b70da992eafa641, type: 3}
+  skillComboText: {fileID: 1709254077376921, guid: 5378110eeafd7fb46b8dc9c0ea9f4dd6, type: 3}
+  danceUiParts:
+  - {fileID: 5685235492000649117, guid: 81e4de2d320ba487985c362fd96d7277, type: 3}
+  - {fileID: 250370558677681759, guid: daa0b4a2a50664a3888f3b96a84a64e9, type: 3}
+  - {fileID: 2906651839386695505, guid: 92cdcffd5879844109b803e82680c334, type: 3}
+  - {fileID: 5071182301524299054, guid: 1e84f357d67d94942bc8788b6d3dd5e6, type: 3}
+  - {fileID: 1366643961036262435, guid: 119b52e43c101471fbbad7728d68b6b9, type: 3}
+  - {fileID: 1652876921195874557, guid: b220a9cca2446433da1b90ccb8cfde68, type: 3}
+  - {fileID: 227548370365691728, guid: da34042ac4d2144008f7ecd79711f666, type: 3}
+  - {fileID: 7250803571638766071, guid: b2744908e63c64bf5809b25fdc587e19, type: 3}
+  - {fileID: 3226279469517830947, guid: cdc2c8485621f4c27a49d5a7afe0e177, type: 3}
+  - {fileID: 5605510792507475398, guid: bea04abb1ace44f3e883c70644dc026f, type: 3}
+  - {fileID: 9176311408417467715, guid: c4c69787475ef4b27bf2b224d32b7df8, type: 3}
+  - {fileID: 2179574339220202282, guid: eb6c55c12175848039ef0ecc09799ccf, type: 3}
+  - {fileID: 2932465869054054715, guid: 3f45befc735ec43399e425441921fbdf, type: 3}
+  - {fileID: 5719502179954279313, guid: a27fa96fb84ee4bdbafc299e3159042c, type: 3}
+  dressSkillEffects:
+  - {fileID: 1709254077376921, guid: e45d3b61edacd234384234e2c3008d1b, type: 3}
+  - {fileID: 1709254077376921, guid: d6fc0d6abd67b8a46a5ea8d572a0dcf1, type: 3}
+  - {fileID: 1709254077376921, guid: f6072c81c50fc404695ee37b33c8b336, type: 3}
+  danceEffects:
+  - {fileID: 1709254077376921, guid: bfe95dd1259f86843ad4eea406bab082, type: 3}
+  - {fileID: 1709254077376921, guid: 4db26b3d18c618644946bf85e75a71ab, type: 3}
+  - {fileID: 1709254077376921, guid: 1a616b480447a894cbb2f7d630eac2c7, type: 3}
+  - {fileID: 1709254077376921, guid: db60a6b64ce131a408ac46dc85762f06, type: 3}
+  - {fileID: 1709254077376921, guid: 8443d4bfda54d9d4bbdd158e5600f4f0, type: 3}
+  - {fileID: 1709254077376921, guid: 23eca3f26ed3ab045a82599d1f127013, type: 3}
+  - {fileID: 1709254077376921, guid: e45d3b61edacd234384234e2c3008d1b, type: 3}
+  - {fileID: 1709254077376921, guid: d6fc0d6abd67b8a46a5ea8d572a0dcf1, type: 3}
+  - {fileID: 1709254077376921, guid: f6072c81c50fc404695ee37b33c8b336, type: 3}
+  - {fileID: 1709254077376921, guid: 47530b23bbbdbea42bc8c8758968ff06, type: 3}
+  - {fileID: 1709254077376921, guid: 66330b71f495e844aa8756ae014d3e1a, type: 3}
+  - {fileID: 1709254077376921, guid: a350f91a0900608409f3c64d8f4e088c, type: 3}
+  - {fileID: 1709254077376921, guid: 09c0eb8b0d84d8e4d9bb0647168d2276, type: 3}
+  - {fileID: 1709254077376921, guid: fa62cf1cb522d1444963292b30148d53, type: 3}
+  - {fileID: 1709254077376921, guid: 947abd04baac14d4095b67df33661bbe, type: 3}
+  - {fileID: 1709254077376921, guid: ab8edbe177b8dc847ab1c362ede6b838, type: 3}
+  trickEffectSetting: {fileID: 11400000, guid: abc80d7d031fa054eb59143fdc0975f6, type: 2}
+  tensionUpEffects:
+  - {fileID: 11400000, guid: e7eff415734e97b468cefa58ed435ead, type: 2}
+  - {fileID: 11400000, guid: 9f11a6b2d97b6324e80edd13281d2d10, type: 2}
+  - {fileID: 11400000, guid: a0bfdfdee84223740a94d57b5c012afe, type: 2}
+  - {fileID: 11400000, guid: 41e9b59bf8d71ef4f8cb8a2037837634, type: 2}
+  scoreEffectPerfect: {fileID: 1709254077376921, guid: 3ac3dc7a154371343bf814699c314f1b, type: 3}
+  scoreEffectGreat: {fileID: 1709254077376921, guid: 0242e4dc55537d0489482d0a1f643b97, type: 3}
+  touchEffect: {fileID: 1709254077376921, guid: dc6a5f5632b7e10469b5d056f28aa7fc, type: 3}
+  ringSpriteTension: {fileID: 21300000, guid: e6360131ca87cbb46b3453010bf052ba, type: 2}
+  orbSpriteTension: {fileID: 21300000, guid: cf97c1a3fb22fdd40960fe97185df940, type: 2}
+  ringSpritePerfect: {fileID: 21300000, guid: dcbcb8e4edeb93d448ff8840bb825662, type: 2}
+  orbSpritePerfect: {fileID: 21300000, guid: 2e94cba27c9fa5b4d8ec28613e4b9e30, type: 2}
+  resultWatchPrefab: {fileID: 1709254077376921, guid: bd39f38cb0d1dd543bee516eb639c916, type: 3}
+  menuBarPrefab: {fileID: 1709254077376921, guid: e8ebdccf8b5202f44ae2136b070ae6ec, type: 3}
+  danceProgramPrefab: {fileID: 1709254077376921, guid: d84534ce84a713a439e57dcb1e82720e, type: 3}
+  setListBannerPrefab: {fileID: 1709254077376921, guid: f3fe92087cbbfd045928b9570364f035, type: 3}
+  questBannerPrefab: {fileID: 1709254077376921, guid: d9e558eecaa8085488caf705811573e7, type: 3}
+  commonWindowPrefab: {fileID: 1709254077376921, guid: 83f39894cb76e0b42b5ca368d7b327a0, type: 3}
+  newEffect: {fileID: 1709254077376921, guid: 0955e89e8c9cf604eac667e6a25b8264, type: 3}
+  nextEffect: {fileID: 1709254077376921, guid: 22c208635362c9c459e01b06a0b2628c, type: 3}
+  clearEffect: {fileID: 1709254077376921, guid: 2524cf98ec3c2cb4f83d4a5f4e47f44b, type: 3}
+  assessmentImages:
+  - {fileID: 0}
+  - {fileID: 21300000, guid: 8072bf475556c354981215f456ea7c13, type: 2}
+  - {fileID: 21300000, guid: e4df3fb7b4b89874fb325947a986e1cb, type: 2}
+  - {fileID: 21300000, guid: 0212df66662258b4eb8a7f831be601b0, type: 2}
+  - {fileID: 21300000, guid: b2a6d3804803fe045b5839c312b0714e, type: 2}
+  - {fileID: 21300000, guid: af6a7d470575a6a4d8b023128fbc3307, type: 2}
+  - {fileID: 21300000, guid: 33300c3221e3e794c8e2fd941f21db86, type: 2}
+  - {fileID: 21300000, guid: 24443bcbba2c60b40a36f43a51de22e1, type: 2}
+  setlistBanners:
+  - {fileID: 0}
+  - {fileID: 21300000, guid: fa3cccaeb74b9b044a5c71567909bfdd, type: 2}
+  - {fileID: 21300000, guid: 58708ae389a5bf0418b4f90c23ac83c4, type: 2}
+  - {fileID: 21300000, guid: ef217fa03f033a54a829307e077f6e6b, type: 2}
+  - {fileID: 21300000, guid: b6875d76afc7e354382da313b42a08c7, type: 2}
+  - {fileID: 21300000, guid: 9e03601f44b83aa489201f9bdfaa0d87, type: 2}
+  - {fileID: 0}
+  questBanners:
+  - {fileID: 21300000, guid: f8e1bf3ba5d418f48bfea6266fc03a45, type: 2}
+  - {fileID: 21300000, guid: e43813995249d294083408a4951cea75, type: 2}
+  - {fileID: 21300000, guid: bf17b125adc126d40a3b0848e5e475ee, type: 2}
+  - {fileID: 21300000, guid: 5ecae4c137b7d8043b9a3e6068bafe70, type: 2}
+  - {fileID: 21300000, guid: 928822bd6c0a6d541b48ce6950f73fcf, type: 2}
+  - {fileID: 21300000, guid: beee6833524158c448843c7185679999, type: 2}
+  grayScaleMaterial: {fileID: 2100000, guid: 9b3459c73b3a50748b8aedd05de49299, type: 2}
+  gameOptionPrefab: {fileID: 1709254077376921, guid: 97fcba7bdd245cc43927cf3de83bd3d1, type: 3}
+  masterProfilePrefab: {fileID: 1709254077376921, guid: caf1a8c19f4c1cf44acb77bb07c8025e, type: 3}
+  questSettingPrefab: {fileID: 1709254077376921, guid: 724f02a959726194d9e7395c996dc87c, type: 3}
+  questInfoPrefab: {fileID: 1709254077376921, guid: a09b80686a6c0884e9f3237eea570046, type: 3}
+  exhibitionPrefab: {fileID: 1709254077376921, guid: d500522f416afd94b9d1f3cb7b4ccca9, type: 3}
+  exQuestSettingPrefab: {fileID: 1709254077376921, guid: ed1953ceccad2374a90a58bce5d2ccb7, type: 3}
+  costumeChangePrefab: {fileID: 1709254077376921, guid: 1c74b15661d9ab34690a89e33f6f2bcd, type: 3}
+  costumeBannerPrefab: {fileID: 1709254077376921, guid: 44147731c417bd743a9fc13aaf22811a, type: 3}
+  unlockConfirmPrefab: {fileID: 1709254077376921, guid: 246851d9b61ca5849a8766735c34265f, type: 3}
+  achievementRewardPrefab: {fileID: 1709254077376921, guid: 34e7fbdb5b78b8b41a42b597a3f4334e, type: 3}
+  settingIndexPrefab: {fileID: 1709254077376921, guid: 27b5a3820d70f0d47a246e6b31b69cda, type: 3}
+  informationWindowPrefab: {fileID: 1709254077376921, guid: 11c5340c3552adb43afa3b48924d6aad, type: 3}
+  favoriteDressPrefab: {fileID: 1709254077376921, guid: 7793efe910175b2468505234b00d19a9, type: 3}
+  changeConfirmPrefab: {fileID: 1709254077376921, guid: f2f13a855d9ff2549a2b26a4677649c1, type: 3}
+  meetConditions: {fileID: 11400000, guid: 2c881e0d5273d4e4393c7a2187d7ca8a, type: 2}
+  meetSettings:
+  - {fileID: 11400000, guid: ced0c1e6bfee1104384e0169acce3e5d, type: 2}
+  - {fileID: 11400000, guid: 63525b7e94374904bbf33cb268e5f533, type: 2}
+  - {fileID: 11400000, guid: 181d2971647b3314597b1ba75ec756af, type: 2}
+  - {fileID: 11400000, guid: dc898c29cb1b3054dad8c91391bd5efb, type: 2}
+  - {fileID: 11400000, guid: 81d1cbdd5e49ccc4bbc061201ddbc879, type: 2}
+  - {fileID: 11400000, guid: 9c0af4d233fd99546b5037bfb58bf2b6, type: 2}
+  - {fileID: 11400000, guid: 90f09726fdb054f4487fef0598585c15, type: 2}
+  - {fileID: 11400000, guid: ea96be375904d764f9e08f54ba1e445a, type: 2}
+  - {fileID: 11400000, guid: abccf1a4eeb4b1e44afaa36b0dfdde32, type: 2}
+  - {fileID: 11400000, guid: 0cbdbac5dffa84d42a7dcb22013b1882, type: 2}
+  - {fileID: 11400000, guid: d2fe209d5f3f085449d3a6ba06e88d01, type: 2}
+  - {fileID: 11400000, guid: 7ae30e7e15289884cb257dd21db412e6, type: 2}
+  - {fileID: 11400000, guid: 1ddac4d0490a4f447af8aa1973ecfb97, type: 2}
+  - {fileID: 11400000, guid: 6a9b8853534ec9448abf2e758d0eb6f1, type: 2}
+  - {fileID: 11400000, guid: 0b3fb5f2373ee7a44a8d0395255be3c9, type: 2}
+  - {fileID: 11400000, guid: f041a3f716793b94dac084d9a45470b9, type: 2}
+  - {fileID: 11400000, guid: 2b459eaf7fee84c4db9a6e3a32d85ff1, type: 2}
+  - {fileID: 11400000, guid: 55e22f0c261068742bcc26c1a705e979, type: 2}
+  - {fileID: 11400000, guid: 7932db131d166f24b9e40a1d511a15ba, type: 2}
+  - {fileID: 11400000, guid: 3a986c9800a220045802029c6d7bcc56, type: 2}
+  - {fileID: 11400000, guid: 5457c4c9b353e844196f2cf061c5c841, type: 2}
+  - {fileID: 11400000, guid: 600bc707f91e62b4ba191b8ff6a386a5, type: 2}
+  - {fileID: 11400000, guid: 2cef218b45afec7479e35f169863f365, type: 2}
+  - {fileID: 11400000, guid: dfd942782c61a8248a50007ccf74b45b, type: 2}
+  - {fileID: 11400000, guid: ae50298a36ef80b45baa5b416ebe2bfd, type: 2}
+  - {fileID: 11400000, guid: c1e5e391ee9826941bc790bfdd23df4a, type: 2}
+  - {fileID: 11400000, guid: 9ea36865b93bf164d95cc837f772b350, type: 2}
+  - {fileID: 11400000, guid: 2056dca03ee7d424b8291d9e7e3467a8, type: 2}
+  - {fileID: 11400000, guid: e91ce6c4e3b28b5429fd055ffdaa1630, type: 2}
+  - {fileID: 11400000, guid: c256a04cbe21450439a9e6016fa4db7a, type: 2}
+  - {fileID: 11400000, guid: 8c230eedd49ea5f43a313a366a00214b, type: 2}
+  - {fileID: 11400000, guid: fac34e9c0ae158f4596a6fda4e94b331, type: 2}
+  - {fileID: 11400000, guid: e492dd4209adb0642af75acf3b548c72, type: 2}
+  - {fileID: 11400000, guid: 828620803f02aee4e8925adc99ef49dd, type: 2}
+  - {fileID: 11400000, guid: 44ea63babd895724885324a28506699c, type: 2}
+  - {fileID: 11400000, guid: 34f9216e8f66e5b44998f01df13cbbac, type: 2}
+  - {fileID: 11400000, guid: c87931e1cb2dc8c44904ca79a4b5274e, type: 2}
+  - {fileID: 11400000, guid: b977c3bee03dc27428db631962468089, type: 2}
+  - {fileID: 11400000, guid: edaa7fa6d266e6c4792a57743875a755, type: 2}
+  - {fileID: 11400000, guid: 29e8926f23300d1408c99f000aadf1c4, type: 2}
+  - {fileID: 11400000, guid: 9ef124bbaae1446499c34f02fe0efe9b, type: 2}
+  - {fileID: 11400000, guid: 64f49c2d14563cb498e1f2625e973b74, type: 2}
+  - {fileID: 11400000, guid: 78ffed9faff9f724e843ec8775e3a7a2, type: 2}
+  - {fileID: 11400000, guid: 4390a1e81ae1ab74db12ebe18617e256, type: 2}
+  meetPartNames:
+  - Map/Common/Tablet/AvaCP_Tablet
+  meetPartPrefabs:
+  - {fileID: 1709254077376921, guid: 2d10bbe7a055bb8429781ed819d1c8bb, type: 3}
+  endRollLayerPrefab: {fileID: 1709254077376921, guid: 692617a4585def94fb825ff424061168, type: 3}
+  endRollText: {fileID: 4900000, guid: b8aafcdef2efd334b9abfd909a1ffc9e, type: 3}
+  endRollScene: EndRoll
+  termsPrefab: {fileID: 1709254077376921, guid: 5d351871410fe554b920a08a4fbaf53e, type: 3}
+  termsArText: {fileID: 4900000, guid: 707f1040ab995584590d352358e634d4, type: 3}
+  loadingBlack: {fileID: 1709254077376921, guid: 8ac04c9e8172ca84ebc7c849bb630d6b, type: 3}
+  tutorialResult: {fileID: 11400000, guid: 201ec037c4f47764a82b45c6ab5ebcc3, type: 2}
+  startSettings:
+  - {fileID: 11400000, guid: 924fb171edf1fec4cb693724ee81762c, type: 2}
+  - {fileID: 11400000, guid: 6bdb326d46b365f47812b430a731490c, type: 2}
+  voiceSettings:
+  - {fileID: 11400000, guid: 038124af5a5713d41ba59c84fe473df3, type: 2}
+  - {fileID: 11400000, guid: 1d56a018a2b25a94791c4577faae296f, type: 2}
+  - {fileID: 11400000, guid: f7dd869a7579bed4d8b6de67116ec221, type: 2}
+  - {fileID: 11400000, guid: a69f0a6820356434ea9af103cbd4f2dd, type: 2}
+  - {fileID: 11400000, guid: 3ea693f60680fcc48b4e306b793a7f03, type: 2}
+  skillIcons:
+  - {fileID: 21300000, guid: eeb42b3409f8ca54f876441bd1c310a0, type: 2}
+  - {fileID: 21300000, guid: ba9fed3969f11f045bf3662b45da6de9, type: 2}
+  - {fileID: 21300000, guid: 48eed23e009b59d4a90d92da2ee4a158, type: 2}
+  - {fileID: 21300000, guid: 1445b62b6a0d4ed46996144eddf82fdf, type: 2}
+  - {fileID: 21300000, guid: 1a7da6b62fc7a03458b3d852953b25f8, type: 2}
+  titleScene: Title
+  fallbackFont: {fileID: 12800000, guid: e66891d73ff5eae4485fc64ffa179812, type: 3}
+  skipFont: {fileID: 12800000, guid: 45f4566d84db2f7428a8046126a3dfe2, type: 3}

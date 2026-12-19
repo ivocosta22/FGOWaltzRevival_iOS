@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Rebuild/Scenes/Menu.unity
+    guid: bc31dc47fa8524788be3f056f42f4498
+  - enabled: 1
+    path: Assets/Rebuild/Scenes/DancePrototype.unity
+    guid: 499ecdfaadadf4db39ae4456152b24e0
+  - enabled: 1
+    path: Assets/GameData/Dress/UI/Scenes/Title/Title.unity
+    guid: f4af5447703bc3346b8547f3df47872f
+  - enabled: 1
+    path: Assets/GameData/Dress/UI/Scenes/MasterProfile/MasterProfileFirst.unity
+    guid: f279467355a7423449dbb4a42b3bde0b
+  - enabled: 1
+    path: Assets/GameData/Dress/Map/Bnd011/Scenes/Bnd011.unity
+    guid: f5366277462215c439b2dcdb0c1c97ce
+  - enabled: 1
+    path: Assets/GameData/Dress/Map/Bnd012/Scenes/Bnd012.unity
+    guid: 530aaa78c6a5a1f43b9b97572103bd43
+  - enabled: 1
+    path: Assets/GameData/Dress/Map/Bnd013/Scenes/Bnd013.unity
+    guid: b508c59be51a0ad4e87c1717d6eebe0d
+  - enabled: 1
+    path: Assets/GameData/Dress/Map/Bnd021/Scenes/Bnd021.unity
+    guid: 44b5bb786700ae8489d57c1d8ca08917
+  - enabled: 1
+    path: Assets/GameData/Dress/Map/Bnd022/Scenes/Bnd022.unity
+    guid: f05b0747bff971c45a6856cb895eccd5
+  - enabled: 1
+    path: Assets/GameData/Dress/Map/Bnd023/Scenes/Bnd023.unity
+    guid: 473f5844998ccbe46960112f2fda1d48
+  - enabled: 1
+    path: Assets/GameData/Dress/Map/Bnd031/Scenes/Bnd031.unity
+    guid: 2656b6c48a6f481448251a4db193e0f0
+  - enabled: 1
+    path: Assets/GameData/Dress/Map/Bnd041/Scenes/Bnd041.unity
+    guid: 23e0959fa9c8fc844b96743fbbf4f46e
+  - enabled: 1
+    path: Assets/GameData/Dress/Map/Bnd901/Bnd901.unity
+    guid: 9d41f1ebc73021642ab0da93ad1c2c16
+  - enabled: 1
+    path: Assets/GameData/Dress/UI/Scenes/EndRoll/EndRoll.unity
+    guid: f56991c5c9ad1bf4ba9b5ecd3d036e15
+  - enabled: 1
+    path: Assets/GameData/Dress/UI/Scenes/Title/Title2.unity
+    guid: c55ea17b526eed84199f898b2ae128f3
+  - enabled: 1
+    path: Assets/GameData/Dress/UI/Scenes/Splash/Splash.unity
+    guid: c1e8b95071fcfd0419dab140b01cf34e
+  m_configObjects: {}

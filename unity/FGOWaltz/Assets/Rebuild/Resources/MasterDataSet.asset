@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4b25f0957bc6e4abf8fc20bb28e0d079, type: 3}
+  m_Name: MasterDataSet
+  m_EditorClassIdentifier: Assembly-CSharp::Rebuild.Data.MasterDataSet
+  releases:
+  - {fileID: 11400000, guid: d851718784387724f9a8188a256ddbe2, type: 2}
+  - {fileID: 11400000, guid: 9bc784e795c4d1349b3bf4a88b2171ae, type: 2}
+  - {fileID: 11400000, guid: 1cecb79439e9ee04bb8b63e012d36596, type: 2}
+  - {fileID: 11400000, guid: 1610fd3d94b876546b65de2d2f40aa5b, type: 2}

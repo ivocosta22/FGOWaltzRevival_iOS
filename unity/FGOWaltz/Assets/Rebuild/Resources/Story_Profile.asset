@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 146c829b63d364366b8fbf31f54b6ec5, type: 3}
+  m_Name: Story_Profile
+  m_EditorClassIdentifier: Assembly-CSharp::Rebuild.Data.StoryCatalog
+  scenarioPrefab: {fileID: 0}
+  scenarios: []
+  scenarioBackgrounds: []
+  chapters: []
+  selectGenderPrefab: {fileID: 1709254077376921, guid: 7a6a1b20d09b8d54baa3f9b931fa0119, type: 3}
+  nameEntryPrefab: {fileID: 1709254077376921, guid: 16b57282f7cf2844387e55efe82c724d, type: 3}
+  birthdayEntryPrefab: {fileID: 1709254077376921, guid: 82d980a5c2d3aad48b88cc9d7d71cd62, type: 3}
+  tutorialPagePrefab: {fileID: 0}
+  tutorialMaskPrefab: {fileID: 0}
+  tutorialSteps: 
+  tutorialTexts: []
+  tutorialAlign: 
+  tutorialTouchIcon: 
+  tutorialImages: []

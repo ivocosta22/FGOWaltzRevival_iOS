@@ -1,0 +1,7 @@
+UnityPy==1.25.4
+pillow==11.3.0
+texture2ddecoder==1.0.6
+etcpak==0.9.15
+astc_encoder_py==0.1.12
+lz4==4.4.5
+brotli==1.2.1
