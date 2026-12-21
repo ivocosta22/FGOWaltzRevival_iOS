@@ -65,6 +65,7 @@ namespace Rebuild.UI
             if (s.musicAfterCard) Rebuild.Audio.Sound.StopBgm();
             else Rebuild.Audio.Sound.Bgm(Dress.Core.Sound.BgmConstants.BGM_DRAMA);
             yield return s.Run(asset.text);
+            yield return ScreenFader.ToBlack(0.4f);
             Destroy(go);
         }
 
@@ -337,7 +338,10 @@ namespace Rebuild.UI
             var canvas = go.GetComponentInChildren<Canvas>();
             if (canvas) { canvas.renderMode = RenderMode.ScreenSpaceCamera; canvas.worldCamera = cardCam; }
             var anim = go.GetComponentInChildren<Animator>();
-            float limit = 6f, t = 0;
+            // End cards (End_Chapter_*, 7 s) fade their own "white" layer in from 5 s to 6.5 s and hand
+            // over to the story through white; Start cards fade out to dark
+            bool endCard = prefabName.StartsWith("End");
+            float limit = endCard ? 8f : 6f, t = 0;
             tapped = false;
             yield return null;
             while (t < limit && !tapped)
@@ -352,16 +356,16 @@ namespace Rebuild.UI
             }
             tapped = false;
             // the card fades out to dark; Android holds that dark a moment before the story comes up
-            var hold = ScreenFader.ToBlack(0f);
+            var hold = ScreenFader.ToBlack(0f, endCard ? Color.white : Color.black);
             while (hold.MoveNext()) yield return hold.Current;
             Destroy(go);
             Destroy(view.gameObject);
             Destroy(camGo);
             rt.Release(); Destroy(rt);
-            yield return new WaitForSeconds(Auto ? 0.1f : CardDarkHold);
+            yield return new WaitForSeconds(Auto ? 0.1f : endCard ? CardWhiteHold : CardDarkHold);
             ScreenFader.FromBlack(0.4f);
         }
 
-        const float CardDarkHold = 1.0f;
+        const float CardDarkHold = 1.0f, CardWhiteHold = 0.3f;
     }
 }

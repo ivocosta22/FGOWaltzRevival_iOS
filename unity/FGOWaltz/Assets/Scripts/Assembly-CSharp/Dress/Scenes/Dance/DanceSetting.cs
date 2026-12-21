@@ -506,6 +506,13 @@ namespace Dress.Scenes.Dance
 
 		public NoteSetting GetNoteSetting(Difficulty difficulty, bool isHighttouch)
 		{
+			if (overrideNoteSettings == null) return null;
+			foreach (var s in overrideNoteSettings)
+			{
+				if ((int)s.difficulty != (int)difficulty && s.difficulty != SettingDifficulty.ALL) continue;
+				if (isHighttouch && s.isOverrideHighttouchNoteSetting) return s.hightouchNote;
+				if (!isHighttouch && s.isOverrideNoteSetting) return s.tapNote;
+			}
 			return null;
 		}
 	}

@@ -523,6 +523,7 @@ namespace Rebuild.Dance
         void Finish()
         {
             finished = true;
+            Debug.Log($"[Dance] song over (quest {QuestId})");
             if (QuestId <= 0) return;
             notePlayer.HideHud();
             bool exhibition = DanceRequest.Exhibition.HasValue;
@@ -591,6 +592,24 @@ namespace Rebuild.Dance
             OnResultNext?.Invoke();
         }
 
+        // A source that says it plays while its position stands still would hold the dancer on one pose
+        // and the result would never come (suspected once on the phone, at the song's end). Near the
+        // end it is stopped, which finishes the dance; earlier it is restarted where it stood.
+        int stallSamples = -1;
+        float stalledFor;
+        void WatchAudioStall()
+        {
+            int s = audioSource.timeSamples;
+            if (s != stallSamples) { stallSamples = s; stalledFor = 0; return; }
+            stalledFor += Mathf.Min(Time.unscaledDeltaTime, 0.1f);
+            if (stalledFor < 1f) return;
+            float at = audioSource.time;
+            Debug.LogWarning($"[Dance] audio stalled at {at:F2}s of {song.length:F2}s");
+            stalledFor = 0;
+            if (at >= song.length - 1f) audioSource.Stop();
+            else { audioSource.Stop(); audioSource.time = at; audioSource.Play(); }
+        }
+
         /// The song is running: not the start scene, the pause menu or the results.
         public bool SongPlaying => playing && audioSource && audioSource.isPlaying;
 
@@ -602,6 +621,7 @@ namespace Rebuild.Dance
             Rebuild.UI.GestureEffect.Suppressed = playing && !(danceHud && danceHud.IsPaused);
             if (!playing) return;
             if (danceHud && danceHud.IsPaused) return;
+            if (!finished && audioSource.isPlaying) WatchAudioStall();
             if (!finished && !audioSource.isPlaying && SongTime >= song.length - 0.1f) Finish();
             if (audioSource.isPlaying) UpdateClock();
             float t = SongTime;

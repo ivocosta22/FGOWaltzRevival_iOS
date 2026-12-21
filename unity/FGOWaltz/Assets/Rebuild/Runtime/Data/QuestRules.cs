@@ -74,7 +74,13 @@ namespace Rebuild.Data
         {
             var q = SaveStore.QuestState(questId);
             var p = Stored(now);
-            q.MissionAchievement ??= new int[3];
+            // a save can hold a shorter array (an empty one comes back from null): keep what's there
+            if (q.MissionAchievement == null || q.MissionAchievement.Length < 3)
+            {
+                var full = new int[3];
+                q.MissionAchievement?.CopyTo(full, 0);
+                q.MissionAchievement = full;
+            }
             if (o.Cleared)
                 for (int i = 0; i < 3; i++) q.MissionAchievement[i] = Mathf.Max(q.MissionAchievement[i], p[i]);
             if ((int)q.Assessment < o.rank) q.Assessment = (AssessmentId)o.rank;

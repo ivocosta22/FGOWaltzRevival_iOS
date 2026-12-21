@@ -59,7 +59,8 @@ namespace Rebuild.UI
             root.gameObject.SetActive(true);
             if (Progress.CheckSetLists()) SaveStore.SaveAll();
             BuildSetLists();
-            if (setlist.HasValue && Progress.SetList(setlist.Value).Status != QuestStatus.Closed)
+            if (setlist.HasValue && Progress.SetList(setlist.Value).Status != QuestStatus.Closed
+                && Progress.SetList(setlist.Value).Status != QuestStatus.Cleared)
             {
                 ShowQuests(setlist.Value);
                 Slide(2, instant: true);
@@ -144,6 +145,7 @@ namespace Rebuild.UI
                 if (!nextShown && data.Status != QuestStatus.Cleared) { nextShown = true; AddEffect(cat.nextEffect, go.transform, "NextEffectPosition"); }
                 var sid = (SetListId)id;
                 go.GetComponent<Button>().onClick.AddListener(() => { ShowQuests(sid); Slide(2, false); });
+                if (data.Status == QuestStatus.NowOpen) QueueOpenEffect(cat.setlistOpenEffect, go.transform);
                 bool isNew = data.Status == QuestStatus.NowOpen || data.Status == QuestStatus.NewOne;
                 if (isNew) AddEffect(cat.newEffect, go.transform, "NewEffectPosition");
                 if (data.Status == QuestStatus.Cleared) AddEffect(cat.clearEffect, go.transform, "ClearEffectPosition");
@@ -157,6 +159,7 @@ namespace Rebuild.UI
             if (Completion.Has(AchievementId.Exihibition_Special2)) AddQuestBanner(GameData.SpecialQuestId);
             SaveStore.SaveAll();
             if (isActiveAndEnabled) StartCoroutine(FitTables());
+            if (openEffects.Count > 0 && isActiveAndEnabled) StartCoroutine(PlayOpenEffects());
         }
 
         void AddQuestBanner(int id)
@@ -168,6 +171,7 @@ namespace Rebuild.UI
             if (state.Status == QuestStatus.Closed) state.Status = QuestStatus.NowOpen;
             var go = Instantiate(cat.questBannerPrefab, setlistContents, false);
             FillQuestBanner(go.transform, q, state);
+            if (state.Status == QuestStatus.NowOpen) QueueOpenEffect(cat.questOpenEffect, go.transform);
             if (state.Status == QuestStatus.NowOpen || state.Status == QuestStatus.NewOne)
             {
                 AddEffect(cat.newEffect, go.transform, "NewEffectPosition");
@@ -245,6 +249,42 @@ namespace Rebuild.UI
             }
             if (closed)
                 foreach (var img in b.GetComponentsInChildren<Image>(true)) img.material = cat.grayScaleMaterial;
+        }
+
+        // A banner opened since the last visit (NowOpen): SetListTable.Initialize spawns
+        // DanceProgramSetting.setlistOpenEffect (questOpenEffect for single quests) at its
+        // OpenEffectPosition, and DanceProgramController plays them once the setlist page is up
+        // (SetListTable.PlayEffect -> ParticleEffectPlayer.PlayWithScreenMask: input blocked by a
+        // screen mask, the particle and its SE, the mask lifted when the effect is gone).
+        readonly List<GameObject> openEffects = new List<GameObject>();
+
+        void QueueOpenEffect(GameObject prefab, Transform banner)
+        {
+            var fx = SpawnEffect(prefab, banner, "OpenEffectPosition");
+            if (fx) { spawned.Add(fx); openEffects.Add(fx); }
+        }
+
+        IEnumerator PlayOpenEffects()
+        {
+            while (LoadingScreen.Visible || ScreenFader.Black) yield return null;
+            yield return new WaitForSeconds(MenuAnimationTime);
+            var mask = new GameObject("ScreenMask", typeof(RectTransform), typeof(Image));
+            mask.transform.SetParent(root, false);
+            var mrt = (RectTransform)mask.transform;
+            mrt.anchorMin = Vector2.zero; mrt.anchorMax = Vector2.one; mrt.offsetMin = mrt.offsetMax = Vector2.zero;
+            mask.GetComponent<Image>().color = Color.clear;
+            var playing = new List<ParticleSystem>();
+            foreach (var fx in openEffects)
+            {
+                if (!fx) continue;
+                var player = fx.GetComponent<Dress.Scenes.DanceProgram.ParticleEffectPlayer>();
+                var ps = player ? GameData.Field<ParticleSystem>(player, "particle") : fx.GetComponentInChildren<ParticleSystem>(true);
+                if (ps) { ps.Play(true); playing.Add(ps); }
+                if (player) Rebuild.Audio.Sound.Se((int)GameData.Field<Dress.Core.Sound.SeConstants>(player, "sound"));
+            }
+            openEffects.Clear();
+            while (playing.Exists(p => p && p.IsAlive(true))) yield return null;
+            Destroy(mask);
         }
 
         void AddEffect(GameObject prefab, Transform banner, string anchorName) => spawned.Add(SpawnEffect(prefab, banner, anchorName));

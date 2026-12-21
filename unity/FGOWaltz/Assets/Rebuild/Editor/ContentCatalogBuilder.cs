@@ -389,6 +389,8 @@ namespace Rebuild
             cat.newEffect = (GameObject)dps.FindProperty("newEffect").objectReferenceValue;
             cat.nextEffect = (GameObject)dps.FindProperty("nextEffect").objectReferenceValue;
             cat.clearEffect = (GameObject)dps.FindProperty("clearEffect").objectReferenceValue;
+            cat.setlistOpenEffect = (GameObject)dps.FindProperty("setlistOpenEffect").objectReferenceValue;
+            cat.questOpenEffect = (GameObject)dps.FindProperty("questOpenEffect").objectReferenceValue;
             var ai = dps.FindProperty("assessmentImages");
             cat.assessmentImages = Enumerable.Range(0, ai.arraySize).Select(i => (Sprite)ai.GetArrayElementAtIndex(i).objectReferenceValue).ToArray();
             cat.setlistBanners = Enumerable.Range(0, 7).Select(i => AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/GameData/Sprite/banner_setlist_{i:00}.asset")).ToArray();

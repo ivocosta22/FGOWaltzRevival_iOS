@@ -10,6 +10,7 @@ namespace Rebuild.UI
     {
         static ScreenFader instance;
         CanvasGroup group;
+        Image img;
         Coroutine running;
 
         static ScreenFader I
@@ -26,7 +27,7 @@ namespace Rebuild.UI
                 instance.group = go.AddComponent<CanvasGroup>();
                 instance.group.alpha = 0;
                 instance.group.blocksRaycasts = false;
-                var img = new GameObject("Black").AddComponent<Image>();
+                var img = instance.img = new GameObject("Black").AddComponent<Image>();
                 img.transform.SetParent(go.transform, false);
                 img.color = Color.black;
                 img.raycastTarget = false;
@@ -39,11 +40,12 @@ namespace Rebuild.UI
 
         public static bool Black => instance && instance.gameObject.activeSelf && instance.group.alpha > 0.99f;
 
-        /// Fades to black over `seconds` (wait on it).
-        public static IEnumerator ToBlack(float seconds)
+        /// Fades to black (or `color`) over `seconds` (wait on it).
+        public static IEnumerator ToBlack(float seconds, Color? color = null)
         {
             var f = I;
             f.Stop();
+            f.img.color = color ?? Color.black;
             f.gameObject.SetActive(true);
             for (float t = 0; t < seconds; t += Time.unscaledDeltaTime) { f.group.alpha = t / seconds; yield return null; }
             f.group.alpha = 1;

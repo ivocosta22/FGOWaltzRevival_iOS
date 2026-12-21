@@ -14,7 +14,7 @@ namespace Rebuild.Dance
 {
     public class DropShadow : MonoBehaviour
     {
-        const int ReceiverLayer = 11;
+        public const int ReceiverLayer = 11;
         static readonly Vector3 Direction = new Vector3(120f, 45f, -3f);
         const float ProjectionSize = 2f;
 

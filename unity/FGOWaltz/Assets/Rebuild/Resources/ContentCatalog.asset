@@ -518,6 +518,8 @@ MonoBehaviour:
   newEffect: {fileID: 1709254077376921, guid: 0955e89e8c9cf604eac667e6a25b8264, type: 3}
   nextEffect: {fileID: 1709254077376921, guid: 22c208635362c9c459e01b06a0b2628c, type: 3}
   clearEffect: {fileID: 1709254077376921, guid: 2524cf98ec3c2cb4f83d4a5f4e47f44b, type: 3}
+  setlistOpenEffect: {fileID: 1709254077376921, guid: 10625d45f3bf5f14d87a1d5a343645a5, type: 3}
+  questOpenEffect: {fileID: 1709254077376921, guid: bc2d6561fcb97f244bc2c56b56a40db6, type: 3}
   assessmentImages:
   - {fileID: 0}
   - {fileID: 21300000, guid: 8072bf475556c354981215f456ea7c13, type: 2}

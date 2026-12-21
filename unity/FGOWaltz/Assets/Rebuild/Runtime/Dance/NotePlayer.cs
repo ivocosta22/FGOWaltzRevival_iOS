@@ -97,7 +97,7 @@ namespace Rebuild.Dance
 
             public Timing(DanceSetting song, DanceGlobalSetting global, Difficulty difficulty, bool highTouch, int beatFrames)
             {
-                setting = global.GetNoteSetting(difficulty, highTouch);
+                setting = song.GetNoteSetting(difficulty, highTouch) ?? global.GetNoteSetting(difficulty, highTouch);
                 var adjust = song.GetNoteAdjust(difficulty, highTouch);
                 adjust.SetNoteSetting(setting);
                 viewFrames = adjust.GetViewFrames(beatFrames);

@@ -60,6 +60,7 @@ namespace Rebuild.Dance
         // stage's depth of field never blurs them. The dress prefabs use layers 0 and 20; dancers get 21 at spawn.
         public const int DancerLayer = 21, DancerExtraLayer = 20;
         public const int DancerMask = (1 << DancerLayer) | (1 << DancerExtraLayer);
+        public const int MapLayer = 22;   // the map scene's geometry (the original's "Map" layer), drawn by the map camera
 
         /// Moves a dancer (and anything parented to it later via this call) onto the dancer layer.
         public static void MarkDancer(GameObject go)
@@ -88,14 +89,23 @@ namespace Rebuild.Dance
             var sh = Resources.Load<Shader>("Shaders/DancePostProcess");
             if (!sh || !sh.isSupported) { Debug.LogWarning("[PostProcess] shader missing"); return null; }
 
+            // The original's MapLoader moves the stage to the "Map" layer, the map camera's only layer, but
+            // leaves its particle systems on Default. The main camera draws Default and the rest, so the
+            // stage particles and every effect spawned later (skills, Tricks) stay sharp and bloom.
+            var stage = UnityEngine.SceneManagement.SceneManager.GetActiveScene();
+            foreach (var r in Object.FindObjectsByType<Renderer>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (r.gameObject.scene == stage && !(r is ParticleSystemRenderer) && (DancerMask & (1 << r.gameObject.layer)) == 0)
+                    r.gameObject.layer = MapLayer; // the dancers, spawned into the active (map) scene, stay theirs
+            int mapMask = (1 << MapLayer) | (1 << DropShadow.ReceiverLayer);
+
             var mapGo = new GameObject("Map Camera");
             mapGo.transform.SetParent(cam.transform, false);
             var mapCam = mapGo.AddComponent<Camera>();
             mapCam.CopyFrom(cam);
             mapCam.depth = cam.depth - 1;
-            mapCam.cullingMask = cam.cullingMask & ~DancerMask;
+            mapCam.cullingMask = mapMask;
             cam.clearFlags = CameraClearFlags.Depth;
-            cam.cullingMask = DancerMask;
+            cam.cullingMask &= ~mapMask;
 
             var dofPP = mapGo.AddComponent<DancePostProcess>();
             dofPP.mat = new Material(sh);

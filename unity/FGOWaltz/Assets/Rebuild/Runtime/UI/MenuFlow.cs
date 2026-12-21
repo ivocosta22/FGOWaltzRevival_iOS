@@ -15,6 +15,7 @@
 //   TUTORIAL_STEP=<n>   set UserSaveData.tutorialStep at launch (an existing save only)
 //   MENU_RETURN_CAP=1   capture menu_return.png after coming back from a dance
 //   CLEAR_PROMENADE=1   test: mark every Promenade quest cleared (opens the Exhibition)
+//   UNCLEAR_QUEST=<id>  test: undo a quest's first clear, missions and rank (and the setlists it unlocked)
 //   ADD_DP=<n>          test: add DP at launch
 //   ENDROLL=1           test: play the credits before Home (ENDROLL_FAST=<x> speeds them up)
 //   BIRTHDAY=1          test: today is the master's birthday
@@ -114,6 +115,26 @@ namespace Rebuild.UI
                     }
                     SaveStore.SaveAll();
                     Debug.Log("[Menu] test: Promenade marked cleared");
+                }
+                // test hook: undo a quest's clear (played, not cleared), its setlist's clear, and the
+                // setlists it unlocked that have nothing cleared yet
+                if (int.TryParse(Environment.GetEnvironmentVariable("UNCLEAR_QUEST"), out var uq) && SaveStore.HasProfile && GameData.Quest(uq) != null)
+                {
+                    var uqs = SaveStore.QuestState(uq);
+                    uqs.Status = QuestStatus.Marked;
+                    uqs.MissionAchievement = new int[3]; // as never cleared: missions and rank count as new again (their DP cards)
+                    uqs.Assessment = default;
+                    var own = GameData.Quest(uq).setlist;
+                    if (Progress.SetList(own).Status == QuestStatus.Cleared) Progress.SetList(own).Status = QuestStatus.Marked;
+                    for (int sl = (int)own + 1; sl <= 5; sl++)
+                    {
+                        var qs = GameData.QuestsOf((SetListId)sl);
+                        if (Array.Exists(qs, q => SaveStore.QuestState(q).Status == QuestStatus.Cleared)) break;
+                        Progress.SetList((SetListId)sl).Status = QuestStatus.Closed;
+                        foreach (var q in qs) SaveStore.QuestState(q).Status = QuestStatus.Closed;
+                    }
+                    SaveStore.SaveAll();
+                    Debug.Log($"[Menu] test: quest {uq} uncleared");
                 }
                 if (int.TryParse(Environment.GetEnvironmentVariable("ADD_DP"), out var addDp) && SaveStore.HasProfile)
                 { SaveStore.User.DP += addDp; SaveStore.SaveAll(); Debug.Log($"[Menu] test: +{addDp} DP"); }
@@ -246,6 +267,7 @@ namespace Rebuild.UI
             }
             float length = 13f;
             if (anim && anim.clip) { anim.Play(anim.clip.name); length = anim.clip.length; }
+            ScreenFader.FromBlack(0.4f); // out of the story's closing fade
             Rebuild.Audio.Sound.Se(Dress.Core.Sound.SeConstants.DRAMA_OPENING);   // Title2 plays SE 703 with the card
             Debug.Log($"[Menu] opening card ({length:F1}s)");
             for (float t = 0, voiced = 0; t < length; t += Time.deltaTime)
@@ -458,6 +480,7 @@ namespace Rebuild.UI
             returnTo = from;
             Debug.Log($"[Menu] start quest {questId}");
             LoadingScreen.Show(0);
+            ScreenFader.Clear(); // the story's closing fade: the loading screen covers from here
             SceneManager.LoadScene(DanceScene);
         }
 

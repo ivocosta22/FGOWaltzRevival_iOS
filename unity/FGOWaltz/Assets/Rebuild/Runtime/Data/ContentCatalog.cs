@@ -85,6 +85,7 @@ namespace Rebuild.Data
         public GameObject questBannerPrefab;      // GameObject/QuestBanner.prefab
         public GameObject commonWindowPrefab;     // UI/Common/CommonWindow.prefab
         public GameObject newEffect, nextEffect, clearEffect; // from DanceProgramSetting
+        public GameObject setlistOpenEffect, questOpenEffect; // likewise
         public Sprite[] assessmentImages;         // by AssessmentId (DanceProgramSetting)
         public Sprite[] setlistBanners;           // by SetListId: banner_setlist_{id:00}
         public Sprite[] questBanners;             // by BannerType: dance_banner_quest_{type+1:00}
