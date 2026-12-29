@@ -81,6 +81,7 @@ namespace Rebuild.Data
         [Header("Menus")]
         public GameObject menuBarPrefab;          // GameObject/HomeMenuBar.prefab
         public Sprite[] exButtonSprites;          // HomeMenuBar/Release2/btn_menu_B01, B02: the Exhibition button once open, and dark
+        public GameObject exButtonEffect;         // HomeMenuBar/Ef_Buttons: its shine, the first time the menu opens after that
         public GameObject danceProgramPrefab;     // Scenes/DanceProgram/DanceProgram.prefab (Promenade)
         public GameObject setListBannerPrefab;    // GameObject/SetListBanner.prefab
         public GameObject questBannerPrefab;      // GameObject/QuestBanner.prefab

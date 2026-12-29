@@ -63,9 +63,10 @@ namespace Rebuild.UI
             var user = SaveStore.User;
             bool test = Environment.GetEnvironmentVariable("EX_ATTENTION") == "1" && !attentionTested;
             if (!Progress.ExhibitionActive || (user.attentionExihibitonOpened && !test)) yield break;
-            if (test) { attentionTested = true; yield return ExhibitionWindow(); yield break; }
+            if (test) { attentionTested = true; user.effExButton = true; yield return ExhibitionWindow(); yield break; }
             user.attentionExihibitonOpened = true;
             user.newExButton = true;
+            user.effExButton = true;
             user.DP += GameData.DanceProgramAllClearReward;
             Progress.InitializeExhibitionQuests();
             SaveStore.SaveAll();

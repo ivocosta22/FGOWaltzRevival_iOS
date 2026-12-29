@@ -293,13 +293,44 @@ namespace Rebuild.UI
                 menuAnimator.SetTrigger(open ? (instant ? "Opened" : "Open") : (instant ? "Closed" : "Close"));
             }
             else UIUtil.SetActive(menuBar, "SafeArea/Container/Menue", open);
+            if (open && !instant && SaveStore.User.effExButton) StartCoroutine(ExButtonShine());
+        }
+
+        // The UI camera the effect was made for is 10 units high over the 1920 canvas, and its particles
+        // ignored the canvas scale (scalingMode Local)
+        const float EffectUnit = 1920f / 10f;
+        (Camera cam, UnityEngine.UI.RawImage image, RenderTexture rt) shineView;
+
+        // HomeMenuBarLayerController.Open: effExButton is cleared and saved, Ef_Buttons plays on the
+        // Exhibition button with SE 318, and is destroyed when its particles are gone
+        IEnumerator ExButtonShine()
+        {
+            SaveStore.User.effExButton = false; SaveStore.SaveAll();
+            var fx = Instantiate(ContentCatalog.I.exButtonEffect, UIUtil.Find(menuBar, "SafeArea/Container/Menue/Buttons/ExButton"), false);
+            fx.transform.localScale = Vector3.one * EffectUnit;
+            PromenadeScreen.PrepareOpenEffect(fx);
+            bool slow = float.TryParse(Environment.GetEnvironmentVariable("OPEN_EFFECT_SPEED"), out var speed); // test: slow motion for captures
+            foreach (var one in fx.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                var m = one.main;
+                m.scalingMode = ParticleSystemScalingMode.Hierarchy;
+                if (slow) m.simulationSpeed = speed;
+            }
+            shineView = PromenadeScreen.OpenEffectView(menuBar);
+            Rebuild.Audio.Sound.Se(Dress.Core.Sound.SeConstants.SYSTEM_EXHIBITION_OPEN1);
+            Debug.Log("[Home] Exhibition button shine");
+            var ps = fx.transform.GetChild(0).GetComponent<ParticleSystem>();
+            while (ps && ps.IsAlive(true)) yield return null;
+            Destroy(fx);
+            PromenadeScreen.ReleaseView(ref shineView);
+            Debug.Log("[Home] Exhibition button shine done");
         }
 
         /// Something on the menu bar changed elsewhere (DP spent, completion rate); null without Home.
         public static Action MenuBarChanged;
         Dress.UI.HomeMenuBar.HomeMenuBarLayerController bar;
 
-        void OnDestroy() { Rebuild.Audio.Subtitles.Bottom = 0; WorldBlur.Set(this, false); if (MenuBarChanged == (Action)RefreshMenuBar) MenuBarChanged = null; TestTouch = null; }
+        void OnDestroy() { PromenadeScreen.ReleaseView(ref shineView); Rebuild.Audio.Subtitles.Bottom = 0; WorldBlur.Set(this, false); if (MenuBarChanged == (Action)RefreshMenuBar) MenuBarChanged = null; TestTouch = null; }
 
         // HomeMenuBarLayerController.Open, as recovered: with the Exhibition active, the Ex badge
         // shows CountTotalExhibitionUnlock's total - unlocked (SetExBadge: font size 30, 25 from three

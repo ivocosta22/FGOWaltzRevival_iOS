@@ -514,6 +514,7 @@ MonoBehaviour:
   exButtonSprites:
   - {fileID: 21300000, guid: 4af0e44ad1cf79247b0c66cc5b04a2bc, type: 2}
   - {fileID: 21300000, guid: 243cfa8be5daf164ba83f50023bf4ac5, type: 2}
+  exButtonEffect: {fileID: 1709254077376921, guid: 5221bf44058bf904a9e31fbc9ad28c48, type: 3}
   danceProgramPrefab: {fileID: 1709254077376921, guid: d84534ce84a713a439e57dcb1e82720e, type: 3}
   setListBannerPrefab: {fileID: 1709254077376921, guid: f3fe92087cbbfd045928b9570364f035, type: 3}
   questBannerPrefab: {fileID: 1709254077376921, guid: d9e558eecaa8085488caf705811573e7, type: 3}

@@ -274,18 +274,12 @@ namespace Rebuild.UI
             var mrt = (RectTransform)mask.transform;
             mrt.anchorMin = Vector2.zero; mrt.anchorMax = Vector2.one; mrt.offsetMin = mrt.offsetMax = Vector2.zero;
             mask.GetComponent<Image>().color = Color.clear;
-            view = OpenEffectView();
+            view = OpenEffectView(root);
             var playing = new List<ParticleSystem>();
             foreach (var fx in openEffects)
             {
                 if (!fx) continue;
-                foreach (var t in fx.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = OpenEffectLayer;
-                // the original ParticleShader_Plus_Additive declares _Color as a plain (not HDR) Color, which
-                // Unity converts from gamma in this linear project: 8 is drawn as ~97. The rebuilt shader
-                // declares a Vector, never converted: the flash came out ~12x too dark to notice
-                foreach (var r in fx.GetComponentsInChildren<ParticleSystemRenderer>(true))
-                    if (r.sharedMaterial && r.sharedMaterial.HasProperty("_Color"))
-                        r.material.SetVector("_Color", r.sharedMaterial.GetColor("_Color").linear);
+                PrepareOpenEffect(fx);
                 var player = fx.GetComponent<Dress.Scenes.DanceProgram.ParticleEffectPlayer>();
                 var ps = player ? GameData.Field<ParticleSystem>(player, "particle") : fx.GetComponentInChildren<ParticleSystem>(true);
                 if (ps && float.TryParse(Environment.GetEnvironmentVariable("OPEN_EFFECT_SPEED"), out var speed)) // test: slow motion for captures
@@ -298,14 +292,14 @@ namespace Rebuild.UI
             while (playing.Exists(p => p && p.IsAlive(true))) yield return null;
             Debug.Log("[Promenade] open effects done");
             Destroy(mask);
-            ReleaseView();
+            ReleaseView(ref view);
         }
 
         (Camera cam, RawImage image, RenderTexture rt) view;
 
-        void OnDisable() => ReleaseView(); // closed mid-effect: the coroutine is gone
+        void OnDisable() => ReleaseView(ref view); // closed mid-effect: the coroutine is gone
 
-        void ReleaseView()
+        internal static void ReleaseView(ref (Camera cam, RawImage image, RenderTexture rt) view)
         {
             if (view.cam) Destroy(view.cam.gameObject);
             if (view.image) Destroy(view.image.gameObject);
@@ -321,7 +315,18 @@ namespace Rebuild.UI
         // over a transparent black clear gives the same pixels as drawing them directly.
         const int OpenEffectLayer = 29;
 
-        (Camera cam, RawImage image, RenderTexture rt) OpenEffectView()
+        internal static void PrepareOpenEffect(GameObject fx)
+        {
+            foreach (var t in fx.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = OpenEffectLayer;
+            // the original ParticleShader_Plus_Additive declares _Color as a plain (not HDR) Color, which
+            // Unity converts from gamma in this linear project: 8 is drawn as ~97. The rebuilt shader
+            // declares a Vector, never converted: the flash came out ~12x too dark to notice
+            foreach (var r in fx.GetComponentsInChildren<ParticleSystemRenderer>(true))
+                if (r.sharedMaterial && r.sharedMaterial.HasProperty("_Color"))
+                    r.material.SetVector("_Color", r.sharedMaterial.GetColor("_Color").linear);
+        }
+
+        internal static (Camera cam, RawImage image, RenderTexture rt) OpenEffectView(Transform root)
         {
             var rt = new RenderTexture(Screen.width, Screen.height, 16, RenderTextureFormat.ARGB32) { name = "OpenEffectRT" };
             var cam = new GameObject("OpenEffectCamera").AddComponent<Camera>();

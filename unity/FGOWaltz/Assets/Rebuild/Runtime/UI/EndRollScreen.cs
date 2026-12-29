@@ -38,6 +38,8 @@ namespace Rebuild.UI
             Animation anim = null;
             foreach (var root in scene.GetRootGameObjects())
                 if (!anim) anim = root.GetComponentInChildren<Animation>(true);
+            // ending_02 (1357x2034) was trimmed in the export and came out 1.5x too wide in its 2048x2048 slot
+            if (anim) ResultScreen.FitTrimmed(anim.transform.Find("roman_00")?.GetComponent<Image>());
             ScreenFader.FromBlack(0.5f); // out of the closing story's fade: nothing else lifts it, and the credits played unseen
             if (anim && anim.clip)
             {
