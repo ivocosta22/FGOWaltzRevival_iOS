@@ -119,7 +119,24 @@ namespace Rebuild.Dance
         {
             if (!face) return;
             if (paused) { scene.start += Time.deltaTime; facial.start += Time.deltaTime; lip.start += Time.deltaTime; }
+            string before = Trace ? Shapes() : null;
             Apply(scene); Apply(facial); Apply(lip);
+            if (Trace && Time.time >= nextTrace)
+            {
+                nextTrace = Time.time + 0.2f;
+                Debug.Log($"[FaceTrace] {name} lip {(lip.On ? lip.clip.name : "-")} facial {(facial.On ? facial.clip.name : "-")} scene {(scene.On ? scene.clip.name : "-")} | timeline {before} | final {Shapes()}");
+            }
+        }
+
+        // test env FACE_TRACE=1: the face's blend shapes above 5, before and after the clips, 5 times a second
+        static readonly bool Trace = System.Environment.GetEnvironmentVariable("FACE_TRACE") == "1";
+        float nextTrace;
+        string Shapes()
+        {
+            var sb = new System.Text.StringBuilder();
+            var m = face.sharedMesh;
+            for (int i = 0; i < m.blendShapeCount; i++) { float w = face.GetBlendShapeWeight(i); if (w > 5f) sb.Append(m.GetBlendShapeName(i)).Append('=').Append((int)w).Append(' '); }
+            return sb.ToString();
         }
 
         void Apply(Track tr)

@@ -283,6 +283,7 @@ namespace Rebuild
 
             // menus
             cat.menuBarPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/GameData/GameObject/HomeMenuBar.prefab");
+            cat.exButtonSprites = new[] { "B01", "B02" }.Select(n => AssetDatabase.LoadAssetAtPath<Sprite>($"Assets/GameData/Dress/UI/HomeMenuBar/Release2/btn_menu_{n}.asset")).ToArray();
             cat.danceProgramPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/GameData/Dress/UI/Scenes/DanceProgram/DanceProgram.prefab");
             cat.setListBannerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/GameData/GameObject/SetListBanner.prefab");
             cat.commonWindowPrefab = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/GameData/Dress/UI/Common/CommonWindow.prefab");

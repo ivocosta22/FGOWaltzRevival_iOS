@@ -354,7 +354,8 @@ namespace Rebuild.Dance
                 danceHud.SetPauseButtonVisible(false);   // Android: no pause button before the song
                 if (sceneEnv != "0" && fromTop)
                 {
-                    bool female = Rebuild.Data.SaveStore.Profile.Gender == 1;
+                    // test env: START_MASTER=0|1 shows the male or female hands
+                    bool female = (System.Environment.GetEnvironmentVariable("START_MASTER") ?? $"{Rebuild.Data.SaveStore.Profile.Gender}") == "1";
                     scene = DanceStartScene.Create(this, mainDressId, dancerGo, cameraDirector,
                         p => SpawnDancer(p, out _), ncat ? ncat.GetDress(female ? "Ch004_0001" : "Ch003_0001") : null);
                 }
@@ -544,7 +545,7 @@ namespace Rebuild.Dance
             var before = state.MissionAchievement != null ? (int[])state.MissionAchievement.Clone() : null;
             // test env: RESULT_FRESH=1 shows the result as a first play (every best new)
             if (System.Environment.GetEnvironmentVariable("RESULT_FRESH") == "1") before = null;
-            var outcome = Rebuild.Data.QuestRules.Evaluate(quest, stats, before);
+            var outcome = Rebuild.Data.QuestRules.Evaluate(quest, stats);
             // the tutorial dance can't be failed (it has no result screen): as on Android, a
             // run with no notes hit still goes on to the story and Home instead of starting over
             if (QuestId == Rebuild.Data.GameData.TutorialQuestId && !outcome.Cleared) outcome.rank = 2;

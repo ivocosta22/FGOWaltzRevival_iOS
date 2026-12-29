@@ -513,8 +513,8 @@ namespace Rebuild.Dance
                     }
         }
 
-        // Flick input: a drag of 6% of the screen height in one direction (mouse or touch), or the
-        // arrow keys (keyboard and mouse).
+        // Flick input: a drag of 6% of the screen height in one direction (mouse or touch) from a press that
+        // hit a note (NotePlayer.flickNote, once per note), or the arrow keys (keyboard testing).
         Vector2? pressAt; bool flicked;
         void ReadInput()
         {
@@ -540,7 +540,9 @@ namespace Rebuild.Dance
                 if (dv.magnitude >= Screen.height * 0.06f)
                 {
                     flicked = true;
-                    Flick(Mathf.Abs(dv.x) > Mathf.Abs(dv.y) ? (dv.x > 0 ? Dir.Right : Dir.Left) : (dv.y > 0 ? Dir.Up : Dir.Down));
+                    bool onNote = notePlayer && notePlayer.flickNote;
+                    if (notePlayer) notePlayer.flickNote = false;
+                    if (onNote) Flick(Mathf.Abs(dv.x) > Mathf.Abs(dv.y) ? (dv.x > 0 ? Dir.Right : Dir.Left) : (dv.y > 0 ? Dir.Up : Dir.Down));
                 }
             }
             if (up) pressAt = null;

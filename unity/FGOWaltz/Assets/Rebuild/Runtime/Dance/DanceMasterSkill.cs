@@ -22,7 +22,7 @@
 //     Once the timeline has run in full, a cross-fade (dressSkillOutCrossFadeFrame) returns to the
 //     dance, the HUD fading back with it; the cloth skips one frame of swing
 //     at each cut (SetSkipSwing).
-//   The voices' facial/lip clips play through FaceAnimator (Sound.OnVoice). Not rebuilt: the skill's own facial clip, the post-process settings, hard-difficulty charts (hardNoteList is empty in all three).
+//   The voices' facial/lip clips play through FaceAnimator (Sound.OnVoice). The skill clip animates the face itself (the phase's facialClip is never set). Not rebuilt: the post-process settings, hard-difficulty charts (hardNoteList is empty in all three).
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -236,6 +236,13 @@ namespace Rebuild.Dance
                 }
             }
             director.RebuildGraph();
+            // the skill's graph takes the dancer's Animator from the dance timeline, so the face shapes the
+            // skill clip doesn't animate kept the dance's last values for the whole skill (a frozen
+            // majime/hohoemi_big under the skill's mouth and the voice's lip: the "stuck O" mouth).
+            // From zero, the face is the skill clip's and the voice's only; the dance writes it again after.
+            foreach (var r in tricks.Current.go.GetComponentsInChildren<SkinnedMeshRenderer>(true))
+                if (r.name == "Mesh_Face" && r.sharedMesh)
+                    for (int i = 0; i < r.sharedMesh.blendShapeCount; i++) r.SetBlendShapeWeight(i, 0);
             StartCoroutine(CrossFadeThen(inFade / 60f, () =>
             {
                 if (master) master.SetActive(true);

@@ -16,7 +16,7 @@
 //     blinking) through the How to Play pages and Tap to Start; after the tap her line is heard out, the
 //     sway fades (danceAutoIdleFadeoutTime = 20) and the dance starts (PlayBridge).
 // Test env: START_SCENE=1 plays it even with AUTOPLAY (auto tap 1 s after the button), START_SCENE=0
-// skips it.
+// skips it. START_CAPS=240,300 saves start_<frame>.png at those frames.
 using System;
 using System.Collections;
 using Dress.Scenes.Dance;
@@ -34,6 +34,7 @@ namespace Rebuild.Dance
         Transform locator;
         GameObject dancer, master;
         Vector3 masterBase;
+        Transform[] handBones;
         DanceCameraDirector cam;
         float startTime;
         int total;
@@ -67,7 +68,7 @@ namespace Rebuild.Dance
             if (masterPrefab && spawnMaster != null)
             {
                 self.master = spawnMaster(masterPrefab);
-                if (self.master) { self.master.name = "MasterHand"; self.masterBase = self.master.transform.position; }
+                if (self.master) { self.master.name = "MasterHand"; self.masterBase = self.master.transform.position; self.handBones = HandBones(self.master.transform); }
             }
             foreach (var track in tl.GetOutputTracks())
             {
@@ -140,7 +141,22 @@ namespace Rebuild.Dance
                 }
             }
             if (logFrames && Frame / 30 != lastLogged && Frame <= 330) { lastLogged = Frame / 30; { var an = dancer.GetComponent<Animator>(); var hips = an && an.isHuman ? an.GetBoneTransform(HumanBodyBones.Hips) : null; Debug.Log($"[StartScene] frame {Frame}: cam {pos} fwd {rot * Vector3.forward} adj {HeadAdjust(Frame)}{(noAdjust ? " (off)" : "")}, dancer {dancer.transform.position} rotY {dancer.transform.eulerAngles.y:F0}, hips {(hips ? hips.position.ToString() : "-")}, body yaw {(an ? an.bodyRotation.eulerAngles.y : 0):F0}, animator {(an && an.runtimeAnimatorController ? an.runtimeAnimatorController.name : "none")} rm {(an ? an.applyRootMotion : false)}"); } }
-            if (master) master.transform.position = masterBase + adj;
+            if (master)
+            {
+                master.transform.position = masterBase + adj;
+                // Android shows nothing of the Master once the hands are gone; here the arm's cut end
+                // came into view at the right as the camera pulled back
+                if (master.activeSelf && Frame >= setting.frame - 100 && !HandsInView())
+                {
+                    master.SetActive(false);
+                    Debug.Log($"[StartScene] the Master's hands left at frame {Frame}");
+                }
+            }
+            if (capFrames != null && capNext < capFrames.Length && Frame >= capFrames[capNext])
+            {
+                ScreenCapture.CaptureScreenshot($"start_{capFrames[capNext]}.png");
+                Debug.Log($"[StartScene] capture {capFrames[capNext++]} at frame {Frame}");
+            }
             if (Frame >= total) endPose = (pos + adj, rot);
             return (pos + adj, rot);
         }
@@ -148,10 +164,31 @@ namespace Rebuild.Dance
         static readonly bool noAdjust = Environment.GetEnvironmentVariable("START_ADJ") == "0";
         static readonly bool logFrames = Environment.GetEnvironmentVariable("START_LOG") == "1";
 
+        static readonly int[] capFrames = Environment.GetEnvironmentVariable("START_CAPS") is { Length: > 0 } caps
+            ? Array.ConvertAll(caps.Split(','), int.Parse) : null;
+        int capNext;
+
         /// Android's first visible frame of the entrance is the close-up of her face (the walk-in
         /// before it, the camera beside and behind her, stays under the loading cover).
         public const int RevealFrame = 60;
         int lastLogged = -1;
+
+        static Transform[] HandBones(Transform root) =>
+            Array.FindAll(root.GetComponentsInChildren<Transform>(true),
+                t => t.name.StartsWith("Hand_") || t.name.Contains("Finger"));
+
+        bool HandsInView()
+        {
+            var view = Camera.main;
+            if (!view) return true;
+            const float margin = 0.04f;   // the glove is wider than its bones
+            foreach (var b in handBones)
+            {
+                var v = view.WorldToViewportPoint(b.position);
+                if (v.z > 0 && v.x > -margin && v.x < 1 + margin && v.y > -margin && v.y < 1 + margin) return true;
+            }
+            return false;
+        }
 
         Transform headBone;
         Transform HeadBone()

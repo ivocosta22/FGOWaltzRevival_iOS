@@ -3,7 +3,8 @@
 //    as tension / 10000 + 1. rankCount starts at 1 and gains one for every mission tier whose
 //    Border >= 1 is met. IsCleared() is rankCount > 1. The rank is the AssessmentId (C = 1 ... ).
 //  GetDPList: a CLEAR_DP entry from assessmentReward, then MISSION entries (the tier's Reward)
-//    only for tiers newly met compared with the previous best, then first-clear rewards.
+//    for every tier this play meets, on replays too (nothing there looks at the earlier best),
+//    then the first-play rewards of the Exhibition.
 //    Approximation: the assessmentReward index is taken to be the rank (the ISIL there is not
 //    fully decoded).
 using System.Collections.Generic;
@@ -24,7 +25,6 @@ namespace Rebuild.Data
     {
         public int rank;                 // AssessmentId value
         public bool[,] missionMet;       // [type, tier]
-        public bool[,] missionNew;       // met now, not before
         public List<(string what, int dp)> dp = new List<(string, int)>();
         public int TotalDP { get { int t = 0; foreach (var d in dp) t += d.dp; return t; } }
         public bool Cleared => rank > 1;
@@ -42,27 +42,25 @@ namespace Rebuild.Data
         public static int StoredValue(int[] stored, int i) =>
             stored == null || i >= stored.Length ? 0 : i == 0 ? (stored[0] > 0 ? stored[0] / 10000 + 1 : 0) : stored[i];
 
-        public static QuestOutcome Evaluate(QuestMasterData quest, PlayStats now, int[] previousBest)
+        public static QuestOutcome Evaluate(QuestMasterData quest, PlayStats now)
         {
             var missions = GameData.Missions(quest);
             var p = Parameters(now);
-            var o = new QuestOutcome { rank = 1, missionMet = new bool[3, 2], missionNew = new bool[3, 2] };
+            var o = new QuestOutcome { rank = 1, missionMet = new bool[3, 2] };
             for (int i = 0; i < 3 && i < missions.Length; i++)
                 for (int j = 0; j < missions[i].Missions.Length && j < 2; j++)
                 {
                     int border = missions[i].Missions[j].Border;
                     if (border < 1) continue;
                     bool met = p[i] >= border;
-                    bool before = previousBest != null && i < previousBest.Length && StoredValue(previousBest, i) >= border;
                     o.missionMet[i, j] = met;
-                    o.missionNew[i, j] = met && !before;
                     if (met) o.rank++;
                 }
             var ar = quest.assessmentReward;
             if (ar != null && o.rank < ar.Length && ar[o.rank] > 0) o.dp.Add(("Clear", ar[o.rank]));
             for (int i = 0; i < 3 && i < missions.Length; i++)
                 for (int j = 0; j < missions[i].Missions.Length && j < 2; j++)
-                    if (o.missionNew[i, j] && missions[i].Missions[j].Reward > 0)
+                    if (o.missionMet[i, j] && missions[i].Missions[j].Reward > 0)
                         o.dp.Add(($"Mission {i + 1}", missions[i].Missions[j].Reward));
             return o;
         }

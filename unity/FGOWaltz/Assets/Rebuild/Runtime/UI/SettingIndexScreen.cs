@@ -40,15 +40,17 @@ namespace Rebuild.UI
             RefreshNew();
 
             bool closed = false, busy = false;
-            void Run(IEnumerator sub)
+            void Run(IEnumerator sub, bool fade = false)
             {
                 if (busy) return;
                 busy = true;
-                canvas.gameObject.SetActive(false);
+                if (!fade) canvas.gameObject.SetActive(false);
                 parent.GetComponent<MonoBehaviour>().StartCoroutine(Wrap());
                 IEnumerator Wrap()
                 {
-                    yield return sub;
+                    if (fade) yield return ScreenFader.Through(sub, () => { if (canvas) canvas.gameObject.SetActive(false); },
+                        () => { if (canvas) canvas.gameObject.SetActive(true); }); // back under the closing black
+                    else yield return sub;
                     if (canvas) canvas.gameObject.SetActive(true);
                     busy = false;
                     RefreshNew();
@@ -56,9 +58,9 @@ namespace Rebuild.UI
                 }
             }
             B("closeButton")?.onClick.AddListener(() => closed = true);
-            PressProfile = () => Run(MasterProfileScreen.Show(parent, changed));
+            PressProfile = () => Run(MasterProfileScreen.Show(parent, changed), fade: true);
             B("masterProfileButton")?.onClick.AddListener(() => PressProfile());
-            PressGameOption = () => Run(SettingsScreen.Show(parent, 6));
+            PressGameOption = () => Run(SettingsScreen.Show(parent, 6), fade: true);
             B("gameOptionButton")?.onClick.AddListener(() => PressGameOption());
             PressFavorite = () => Run(FavoriteDressScreen.Show(parent));
             B("favoriteDressButton")?.onClick.AddListener(() => PressFavorite());

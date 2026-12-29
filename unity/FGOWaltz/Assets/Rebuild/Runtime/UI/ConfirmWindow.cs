@@ -14,7 +14,7 @@ namespace Rebuild.UI
         // same 303 / 302.
         public static GameObject Show(Transform parent, string text, string no, string yes, Action<bool> done,
             SeConstants? noSe = null, SeConstants? yesSe = null,   // null: those defaults; NONE: silent
-            string title = null)
+            string title = null, bool backdrop = true)   // backdrop: off where something else dims (the pause menu)
         {
             var noSound = noSe ?? (yes != null ? SeConstants.SYSTEM_CANCEL : SeConstants.SYSTEM_OK2);
             var yesSound = yesSe ?? SeConstants.SYSTEM_OK2;
@@ -33,9 +33,17 @@ namespace Rebuild.UI
             // TextFont-B-Fallback's exported atlas doesn't match its glyph table ("Cancel" drew as "a! e")
             foreach (var b in new[] { $"{w}/ButtonArea /ButtonM/Text (TMP)", $"{w}/ButtonArea /ButtonM (1)/Text (TMP)" })
                 FontFallback.Use(t.Find(b)?.GetComponent<TMPro.TMP_Text>());
-            void Finish(bool ok) { UnityEngine.Object.Destroy(go); done?.Invoke(ok); }
-            UIUtil.OnClick(t, $"{w}/ButtonArea /ButtonM", () => { Rebuild.Audio.Sound.Se(noSound); Finish(false); });
-            if (yes != null) UIUtil.OnClick(t, $"{w}/ButtonArea /ButtonM (1)", () => { Rebuild.Audio.Sound.Se(yesSound); Finish(true); });
+            if (backdrop) WindowMotion.AddBackdrop(t);
+            var motion = WindowMotion.Add(go);
+            motion.Open();
+            void Finish(bool ok, SeConstants se)
+            {
+                if (motion.Closing) return;
+                Rebuild.Audio.Sound.Se(se);
+                motion.Close(() => { UnityEngine.Object.Destroy(go); done?.Invoke(ok); });
+            }
+            UIUtil.OnClick(t, $"{w}/ButtonArea /ButtonM", () => Finish(false, noSound));
+            if (yes != null) UIUtil.OnClick(t, $"{w}/ButtonArea /ButtonM (1)", () => Finish(true, yesSound));
             UIUtil.EnsureEventSystem();
             return go;
         }

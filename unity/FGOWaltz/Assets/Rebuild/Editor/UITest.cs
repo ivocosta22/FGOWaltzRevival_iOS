@@ -18,7 +18,7 @@ namespace Rebuild
             EditorSceneManager.NewScene(NewSceneSetup.DefaultGameObjects, NewSceneMode.Single);
             var q = GameData.Quest(int.Parse(Arg("-quest", "16")));
             var stats = new PlayStats { tension = (int.Parse(Arg("-lv", "5")) - 1) * 10000, perfects = int.Parse(Arg("-perfects", "130")), maxCombo = int.Parse(Arg("-combo", "20")) };
-            var o = QuestRules.Evaluate(q, stats, null);
+            var o = QuestRules.Evaluate(q, stats);
             ResultScreen.Show(ContentCatalog.I.resultPrefab, q, stats, o, null, 1234, null);
             Render(Arg("-snapOut", "result.png"));
         }

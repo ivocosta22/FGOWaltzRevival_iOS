@@ -511,6 +511,9 @@ MonoBehaviour:
   orbSpritePerfect: {fileID: 21300000, guid: 2e94cba27c9fa5b4d8ec28613e4b9e30, type: 2}
   resultWatchPrefab: {fileID: 1709254077376921, guid: bd39f38cb0d1dd543bee516eb639c916, type: 3}
   menuBarPrefab: {fileID: 1709254077376921, guid: e8ebdccf8b5202f44ae2136b070ae6ec, type: 3}
+  exButtonSprites:
+  - {fileID: 21300000, guid: 4af0e44ad1cf79247b0c66cc5b04a2bc, type: 2}
+  - {fileID: 21300000, guid: 243cfa8be5daf164ba83f50023bf4ac5, type: 2}
   danceProgramPrefab: {fileID: 1709254077376921, guid: d84534ce84a713a439e57dcb1e82720e, type: 3}
   setListBannerPrefab: {fileID: 1709254077376921, guid: f3fe92087cbbfd045928b9570364f035, type: 3}
   questBannerPrefab: {fileID: 1709254077376921, guid: d9e558eecaa8085488caf705811573e7, type: 3}

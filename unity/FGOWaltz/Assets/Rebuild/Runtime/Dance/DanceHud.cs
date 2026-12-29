@@ -494,7 +494,7 @@ namespace Rebuild.Dance
             {
                 confirm = null;
                 if (ok) onYes();
-            }, title: yes);
+            }, title: yes, backdrop: false);
             var c = confirm ? confirm.GetComponent<Canvas>() : null;
             if (c) c.sortingOrder = 110;
         }

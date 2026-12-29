@@ -38,6 +38,7 @@ namespace Rebuild.UI
             Animation anim = null;
             foreach (var root in scene.GetRootGameObjects())
                 if (!anim) anim = root.GetComponentInChildren<Animation>(true);
+            ScreenFader.FromBlack(0.5f); // out of the closing story's fade: nothing else lifts it, and the credits played unseen
             if (anim && anim.clip)
             {
                 anim.Play(anim.clip.name);
@@ -108,8 +109,7 @@ namespace Rebuild.UI
             UnityEngine.Object.Destroy(src.gameObject);
             UnityEngine.Object.Destroy(canvas.gameObject);
             yield return SceneManager.UnloadSceneAsync(scene);
-            user.endroll = true;
-            SaveStore.SaveAll();
+            if (Environment.GetEnvironmentVariable("ENDROLL") == null) { user.endroll = true; SaveStore.SaveAll(); } // a test run doesn't count as seen
             Debug.Log($"[EndRoll] {(skip ? "skipped" : "finished")}");
         }
 

@@ -14,10 +14,15 @@
 //   SCENARIO_AUTO=1     story text advances by itself (PROFILE_AUTO, TUTORIAL_AUTO likewise)
 //   TUTORIAL_STEP=<n>   set UserSaveData.tutorialStep at launch (an existing save only)
 //   MENU_RETURN_CAP=1   capture menu_return.png after coming back from a dance
+//   MENU_RETURN_SCRIPT=<steps> MENU_SCRIPT steps to run when a dance comes back to the Promenade
 //   CLEAR_PROMENADE=1   test: mark every Promenade quest cleared (opens the Exhibition)
 //   UNCLEAR_QUEST=<id>  test: undo a quest's first clear, missions and rank (and the setlists it unlocked)
+//   QUEST_RETURN=1      with QUEST: come back as from a first clear (its closing story, the next setlist opening)
+//   RELOCK_SETLIST=<id> test: close a setlist with nothing cleared, so the next Promenade visit opens it again
 //   ADD_DP=<n>          test: add DP at launch
-//   ENDROLL=1           test: play the credits before Home (ENDROLL_FAST=<x> speeds them up)
+//   ENDROLL=1           test: play the credits before Home (ENDROLL_FAST=<x> speeds them up); ENDROLL=story: after
+//                       the Epilogue's closing story, as the quest does
+//   EX_ATTENTION=1      test: show the "cleared all of Promenade" window again (no DP, nothing saved)
 //   BIRTHDAY=1          test: today is the master's birthday
 //   EX_UNLOCK_ALL=<ids> test: every option of these Exhibition quests unlocked (no DP spent)
 //   ("ok" also closes the unlock dialogs and the completion reward window)
@@ -56,13 +61,24 @@ namespace Rebuild.UI
         IEnumerator ExhibitionAttention()
         {
             var user = SaveStore.User;
-            if (user.attentionExihibitonOpened || !Progress.ExhibitionActive) yield break;
+            bool test = Environment.GetEnvironmentVariable("EX_ATTENTION") == "1" && !attentionTested;
+            if (!Progress.ExhibitionActive || (user.attentionExihibitonOpened && !test)) yield break;
+            if (test) { attentionTested = true; yield return ExhibitionWindow(); yield break; }
             user.attentionExihibitonOpened = true;
             user.newExButton = true;
             user.DP += GameData.DanceProgramAllClearReward;
             Progress.InitializeExhibitionQuests();
             SaveStore.SaveAll();
             Debug.Log($"[Menu] Promenade all clear: +{GameData.DanceProgramAllClearReward} DP, Exhibition open");
+            yield return ExhibitionWindow();
+        }
+
+        static bool attentionTested;
+
+        IEnumerator ExhibitionWindow()
+        {
+            // Android: Home fades in first, then the window opens over the blurred, paused world
+            while (LoadingScreen.Visible || ScreenFader.Black) yield return null;
             var strings = GameData.HomeSceneStrings;
             bool shown = false;
             ConfirmWindow.Show(transform, strings.Length > 2 ? strings[2] : "Exhibition unlocked", "Close", null, _ => shown = true);
@@ -90,6 +106,14 @@ namespace Rebuild.UI
                 if (int.TryParse(Environment.GetEnvironmentVariable("QUEST"), out var q) && q > 0)
                 {
                     DanceRequest.QuestId = q; DanceRequest.DressId = null;
+                    var tq = GameData.Quest(q);
+                    if (Environment.GetEnvironmentVariable("QUEST_RETURN") == "1" && tq != null && SaveStore.HasProfile)
+                    {
+                        titleShown = true;
+                        returnTo = tq.setlist;
+                        PendingScenario = tq.clearScenarioId;
+                        if ((int)tq.setlist + 1 <= 5) CloseSetList((int)tq.setlist + 1);
+                    }
                     SceneManager.LoadScene(DanceScene);
                     yield break;
                 }
@@ -136,6 +160,7 @@ namespace Rebuild.UI
                     SaveStore.SaveAll();
                     Debug.Log($"[Menu] test: quest {uq} uncleared");
                 }
+                if (int.TryParse(Environment.GetEnvironmentVariable("RELOCK_SETLIST"), out var rl) && SaveStore.HasProfile && rl >= 1 && rl <= 5) CloseSetList(rl);
                 if (int.TryParse(Environment.GetEnvironmentVariable("ADD_DP"), out var addDp) && SaveStore.HasProfile)
                 { SaveStore.User.DP += addDp; SaveStore.SaveAll(); Debug.Log($"[Menu] test: +{addDp} DP"); }
                 // test: unlock every option of the given Exhibition quests (comma separated), no DP spent
@@ -165,6 +190,8 @@ namespace Rebuild.UI
                 yield return StartQuestRoutine(GameData.TutorialQuestId, null);
                 yield break;
             }
+            // test: the credits as the Epilogue quest leads to them, out of its closing story
+            if (!endRollEnvUsed && Environment.GetEnvironmentVariable("ENDROLL") == "story") { PendingScenario = 402; PendingEndRoll = true; }
             if (PendingScenario > 0)
             {
                 int id = PendingScenario; PendingScenario = 0;
@@ -209,7 +236,7 @@ namespace Rebuild.UI
             exhibition = ExhibitionScreen.Create(transform);
             home.onExhibition = () => exhibition.Open();
             exhibition.onStart = id => StartQuest(id, SetListId.Exhibition);
-            yield return ExhibitionAttention();
+            yield return home.Over(ExhibitionAttention());
             var step = SaveStore.User.tutorialStep;
             if (step >= TutorialConstants.Step1_2_5 && step < TutorialConstants.Step3_1_1) StartCoroutine(HomeGuide());
             else if (step >= TutorialConstants.Step3_1_1 && step < TutorialConstants.Step3_2)
@@ -246,6 +273,8 @@ namespace Rebuild.UI
                 promenade.Open(returnTo == SetListId.Others ? null : returnTo); // a special quest's banner sits on the setlist page
                 returnTo = null;
                 if (Environment.GetEnvironmentVariable("MENU_RETURN_CAP") == "1") StartCoroutine(RunScript("wait:3;cap:return"));
+                var back = Environment.GetEnvironmentVariable("MENU_RETURN_SCRIPT");
+                if (!string.IsNullOrEmpty(back)) StartCoroutine(RunScript(back));
             }
         }
 
@@ -277,6 +306,17 @@ namespace Rebuild.UI
             }
             LoadingScreen.Show(0);
             yield return SceneManager.UnloadSceneAsync(scene);
+        }
+
+        // test hooks: a setlist with nothing cleared goes back to Closed, so the Promenade opens it again
+        static void CloseSetList(int id)
+        {
+            var qs = GameData.QuestsOf((SetListId)id);
+            if (Array.Exists(qs, q => SaveStore.QuestState(q).Status == QuestStatus.Cleared)) return;
+            Progress.SetList((SetListId)id).Status = QuestStatus.Closed;
+            foreach (var q in qs) SaveStore.QuestState(q).Status = QuestStatus.Closed;
+            SaveStore.SaveAll();
+            Debug.Log($"[Menu] test: setlist {id} closed again");
         }
 
         static bool splashShown;

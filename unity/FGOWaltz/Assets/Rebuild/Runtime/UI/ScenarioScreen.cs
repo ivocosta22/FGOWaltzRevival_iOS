@@ -315,6 +315,11 @@ namespace Rebuild.UI
             const int CardLayer = 31;
             var go = Instantiate(prefab);
             foreach (var tr in go.GetComponentsInChildren<Transform>(true)) tr.gameObject.layer = CardLayer;
+            // the setlist emblems (icon_setlist_*_01/_02) were trimmed in the export and came out
+            // stretched over their 490x490 slots (Act II's ~10% too tall); the card animations only
+            // touch their colour
+            foreach (var mark in new[] { "SetList_Mark/StartMark", "SetList_Mark/CrearMark" })
+                ResultScreen.FitTrimmed(go.transform.Find(mark)?.GetComponent<Image>());
             var rt = new RenderTexture(Screen.width, Screen.height, 24, RenderTextureFormat.ARGB32);
             var camGo = new GameObject("ChapterCamera");
             camGo.transform.position = new Vector3(0, 20000, 0);

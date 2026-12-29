@@ -78,6 +78,17 @@ namespace Rebuild.UI
             UIUtil.OnClick(t, $"{c}/Image/BackButton", () => closed = true);
             UIUtil.EnsureEventSystem();
             ShowPage(0);
+            // as ModalManager opens it (timed on Android over the Exhibition): the dark layer, the view's
+            // own background 8 frames later, then the card
+            var motion = WindowMotion.Add(go);
+            motion.Hide();
+            WindowMotion.AddBackdrop(t);
+            var own = UIUtil.Find(t, "Background").gameObject;
+            own.SetActive(false);
+            yield return new WaitForSecondsRealtime(8 / 60f);
+            own.SetActive(true);
+            yield return new WaitForSecondsRealtime(6 / 60f);
+            motion.Open();
             Debug.Log($"[Tutorial] {prefix}: {steps.Count} pages");
 
             // swipe: the original turns a page past swipeThreshold (0.1 of the screen width)
@@ -107,6 +118,9 @@ namespace Rebuild.UI
                 }
                 yield return null;
             }
+            bool gone = false;
+            motion.Close(() => gone = true);
+            while (!gone) yield return null;
             UnityEngine.Object.Destroy(go);
         }
     }

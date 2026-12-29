@@ -75,6 +75,7 @@ namespace Rebuild.UI
             Debug.Log($"[Profile] opened: name={p.Name} gender={p.Gender}");
             yield return UIUtil.Capture("profile");
             while (!closed && !HomeScreen.ClosingAll) yield return null;
+            yield return ScreenFader.CloseCover(); // opened through black: it leaves through black too
             HomeScreen.ShowMenuBar(true);
             Debug.Log("[Profile] closed");
             open = null;

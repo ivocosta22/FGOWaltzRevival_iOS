@@ -266,6 +266,7 @@ namespace Rebuild.UI
 
         IEnumerator PlayOpenEffects()
         {
+            Debug.Log($"[Promenade] {openEffects.Count} open effects queued (loading {LoadingScreen.Visible}, black {ScreenFader.Black})");
             while (LoadingScreen.Visible || ScreenFader.Black) yield return null;
             yield return new WaitForSeconds(MenuAnimationTime);
             var mask = new GameObject("ScreenMask", typeof(RectTransform), typeof(Image));
@@ -273,18 +274,77 @@ namespace Rebuild.UI
             var mrt = (RectTransform)mask.transform;
             mrt.anchorMin = Vector2.zero; mrt.anchorMax = Vector2.one; mrt.offsetMin = mrt.offsetMax = Vector2.zero;
             mask.GetComponent<Image>().color = Color.clear;
+            view = OpenEffectView();
             var playing = new List<ParticleSystem>();
             foreach (var fx in openEffects)
             {
                 if (!fx) continue;
+                foreach (var t in fx.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = OpenEffectLayer;
+                // the original ParticleShader_Plus_Additive declares _Color as a plain (not HDR) Color, which
+                // Unity converts from gamma in this linear project: 8 is drawn as ~97. The rebuilt shader
+                // declares a Vector, never converted: the flash came out ~12x too dark to notice
+                foreach (var r in fx.GetComponentsInChildren<ParticleSystemRenderer>(true))
+                    if (r.sharedMaterial && r.sharedMaterial.HasProperty("_Color"))
+                        r.material.SetVector("_Color", r.sharedMaterial.GetColor("_Color").linear);
                 var player = fx.GetComponent<Dress.Scenes.DanceProgram.ParticleEffectPlayer>();
                 var ps = player ? GameData.Field<ParticleSystem>(player, "particle") : fx.GetComponentInChildren<ParticleSystem>(true);
+                if (ps && float.TryParse(Environment.GetEnvironmentVariable("OPEN_EFFECT_SPEED"), out var speed)) // test: slow motion for captures
+                    foreach (var one in ps.GetComponentsInChildren<ParticleSystem>(true)) { var m = one.main; m.simulationSpeed = speed; }
                 if (ps) { ps.Play(true); playing.Add(ps); }
                 if (player) Rebuild.Audio.Sound.Se((int)GameData.Field<Dress.Core.Sound.SeConstants>(player, "sound"));
             }
+            Debug.Log($"[Promenade] open effects playing: {playing.Count}, page {page}, at {(playing.Count > 0 ? playing[0].transform.position : Vector3.zero)}, screen {Screen.width}x{Screen.height}, timeScale {Time.timeScale}");
             openEffects.Clear();
             while (playing.Exists(p => p && p.IsAlive(true))) yield return null;
+            Debug.Log("[Promenade] open effects done");
             Destroy(mask);
+            ReleaseView();
+        }
+
+        (Camera cam, RawImage image, RenderTexture rt) view;
+
+        void OnDisable() => ReleaseView(); // closed mid-effect: the coroutine is gone
+
+        void ReleaseView()
+        {
+            if (view.cam) Destroy(view.cam.gameObject);
+            if (view.image) Destroy(view.image.gameObject);
+            if (view.rt) { view.rt.Release(); Destroy(view.rt); }
+            view = default;
+        }
+
+        // The prefab's canvas is a screen-space overlay (the original's was a camera canvas), and an
+        // overlay canvas draws no particle systems: the sparkle played unseen. An overlay canvas puts
+        // its contents at screen pixels in world space, so an orthographic camera over the screen sees
+        // the effect where its banner is. It draws into a texture shown on top of the Promenade; the
+        // effect's materials are all additive (ParticleShader_Plus_Additive), so an additive RawImage
+        // over a transparent black clear gives the same pixels as drawing them directly.
+        const int OpenEffectLayer = 29;
+
+        (Camera cam, RawImage image, RenderTexture rt) OpenEffectView()
+        {
+            var rt = new RenderTexture(Screen.width, Screen.height, 16, RenderTextureFormat.ARGB32) { name = "OpenEffectRT" };
+            var cam = new GameObject("OpenEffectCamera").AddComponent<Camera>();
+            cam.orthographic = true;
+            cam.orthographicSize = Screen.height / 2f;
+            cam.transform.position = new Vector3(Screen.width / 2f, Screen.height / 2f, -1000f);
+            cam.nearClipPlane = 1f; cam.farClipPlane = 2000f;
+            cam.clearFlags = CameraClearFlags.SolidColor;
+            cam.backgroundColor = new Color(0, 0, 0, 0);
+            cam.cullingMask = 1 << OpenEffectLayer;
+            cam.allowHDR = false; cam.allowMSAA = false;
+            cam.targetTexture = rt;
+            foreach (var c in Camera.allCameras) if (c != cam) c.cullingMask &= ~(1 << OpenEffectLayer);
+            var image = new GameObject("OpenEffectImage", typeof(RectTransform), typeof(RawImage)).GetComponent<RawImage>();
+            image.transform.SetParent(root, false);
+            image.transform.SetAsLastSibling();
+            var r = image.rectTransform;
+            r.anchorMin = Vector2.zero; r.anchorMax = Vector2.one; r.offsetMin = r.offsetMax = Vector2.zero;
+            image.raycastTarget = false;
+            image.texture = rt;
+            var sh = Resources.Load<Shader>("Shaders/UIAdditive");
+            if (sh) image.material = new Material(sh);
+            return (cam, image, rt);
         }
 
         void AddEffect(GameObject prefab, Transform banner, string anchorName) => spawned.Add(SpawnEffect(prefab, banner, anchorName));

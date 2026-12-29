@@ -294,6 +294,11 @@ namespace Rebuild.Dance
         }
 
         static readonly Vector2 OffNotes = new Vector2(9999, 9999); // a tap off every note: a screen tap
+
+        /// DancePhasePlayNormal.flickCheckHitNote: set by a tap that hit a note, cleared by a screen tap and
+        /// by the flick that uses it. OnFlicked counts a Trick flick only with it: once per note, never
+        /// from a swipe started off the notes.
+        public bool flickNote;
         readonly List<Vector2> taps = new List<Vector2>();
         readonly List<Live> hits = new List<Live>();
 
@@ -310,6 +315,7 @@ namespace Rebuild.Dance
                 if ((tap - l.note.position).magnitude <= l.timing.hitRadius && JudgeAt(l, frame).HasValue) hits.Add(l);
             }
             bool isScreen = false;
+            flickNote = hits.Count > 0; // OnTapped: flickCheckHitNote = the note under the tap (none for a screen tap)
             if (hits.Count == 0)
             {
                 if (oldest == null || !JudgeAt(oldest, frame).HasValue) return; // too early: ignored
@@ -371,6 +377,22 @@ namespace Rebuild.Dance
         /// Test hook (AUTOSCREEN=1): autoplay taps off the notes, so every hit is a screen tap.
         public bool autoScreenTap;
 
+        // A note hidden by a level-up scene or the Master Skill (DancePhasePlayNormal.PerfectQueueCheck): it
+        // never adds to the combo (Android: 117 Perfects, 102 combo). In a level-up scene it gives its
+        // Perfects only; in the Master Skill (PNote.BackTension) its tension, stored, and one Perfect.
+        void RegisterHidden(Live l)
+        {
+            counts[(int)NoteJudge.PERFECT]++;
+            if (forcePerfect) { perfects += Mathf.RoundToInt(l.buffPerfect); return; }
+            perfects++;
+            var p = points?.GetData(NoteJudge.PERFECT, NoteModelType.TAP);
+            if (p == null) return;
+            int add = Mathf.RoundToInt(p.normal * l.buffTension);
+            score += add;
+            if (deferTension) backTension += add;
+            else if (AddTension(add)) { level++; tension = (level - 1) * 10000; OnLevelUp?.Invoke(level); }
+        }
+
         void Register(NoteJudge j, Live l, bool quiet = false, bool isScreen = false, bool firstOfTap = true)
         {
             // DancePhasePlayDressSkill.TappedNote: a Master Skill note only adds a combo
@@ -386,6 +408,7 @@ namespace Rebuild.Dance
                 effects?.PlaySkill(l.note.position, isScreen, combo);
                 return;
             }
+            if (quiet) { RegisterHidden(l); return; }
             counts[(int)j]++;
             bool leveled = false;
             var p = j == NoteJudge.MISS ? null : points?.GetData(j, NoteModelType.TAP);
@@ -409,7 +432,6 @@ namespace Rebuild.Dance
                 }
             }
             // NoteEffect: SE 101/102/103 by judgement, +3 (the _BUFF cues) when a skill boosted the note
-            if (quiet) return;
             if (j != NoteJudge.MISS && effects)
             {
                 // AddTension → TextEffectTensionRatio (PointModel.GetTensionRatio; 100 at the level cap,

@@ -250,7 +250,7 @@ namespace Rebuild.UI
             FitBottomButtons();
         }
 
-        public void OpenProfile() => StartCoroutine(Switch(Mode.Other, () => StartCoroutine(Over(MasterProfileScreen.Show(transform, RefreshMenuBar)))));
+        public void OpenProfile() => StartCoroutine(Switch(Mode.Other, () => StartCoroutine(Over(ScreenFader.Through(MasterProfileScreen.Show(transform, RefreshMenuBar))))));
         public void OpenInformation() { if (!switching) StartCoroutine(Over(InformationScreen.ShowPage(InformationScreen.HowToUrl, "howto"))); }
         public RectTransform HomeButton => (RectTransform)UIUtil.Find(menuBar, "SafeArea/Container/Menue/Buttons/TerminalButton");
 
@@ -304,8 +304,8 @@ namespace Rebuild.UI
         // HomeMenuBarLayerController.Open, as recovered: with the Exhibition active, the Ex badge
         // shows CountTotalExhibitionUnlock's total - unlocked (SetExBadge: font size 30, 25 from three
         // digits) and the completion gauge SetAchivement(ratio, GetNextGoal((int)ratio)?.Goal ?? 100):
-        // fill = ratio / goal, numerator ratio, denominator goal. exCompIcon shows at 100%. The two
-        // format strings aren't recovered: "0.0" (as the unlock dialog's) and the plain goal are used.
+        // fill = ratio / goal, numerator ratio, denominator goal. exCompIcon shows at 100%. Android
+        // shows "0/10%": the formats are the literals {0:0.#} and {0}%.
         void RefreshMenuBar()
         {
             var p = SaveStore.Profile;
@@ -326,6 +326,15 @@ namespace Rebuild.UI
                 var t = exBadge.GetComponentInChildren<TMPro.TMP_Text>(true);
                 if (t) { t.text = badge.ToString(); t.fontSize = badge.ToString().Length < 3 ? 30 : 25; }
             }
+            // SetExButtonEnable: MenuBarButton.SetSprite(btn_menu_B01, btn_menu_B02), the dress in place of the
+            // locked "?" (the button's image and its dark one, child 0)
+            var ex = ContentCatalog.I.exButtonSprites;
+            var exButton = UIUtil.Find(menuBar, "SafeArea/Container/Menue/Buttons/ExButton");
+            if (active && ex != null && ex.Length == 2 && ex[0] && ex[1])
+            {
+                exButton.GetComponent<UnityEngine.UI.Image>().sprite = ex[0];
+                exButton.Find("DisableImage").GetComponent<UnityEngine.UI.Image>().sprite = ex[1];
+            }
             F<GameObject>("exButtonNewImage")?.SetActive(active && SaveStore.User.newExButton);
             F<GameObject>("settingButtonNewImage")?.SetActive(SaveStore.User.newFavoriteDressSetting && Completion.Has(Dress.Core.Data.AchievementId.Setting_Favorite));
             F<GameObject>("achievement")?.SetActive(active);
@@ -335,9 +344,9 @@ namespace Rebuild.UI
             var fill = F<UnityEngine.UI.Image>("achievementBar");
             if (fill) fill.fillAmount = now / (next == 0 ? 100 : next);
             var num = F<TMPro.TextMeshProUGUI>("achievementNumeratorText");
-            if (num) num.text = now.ToString("0.0");
+            if (num) num.text = now.ToString("0.#");
             var den = F<TMPro.TextMeshProUGUI>("achievementDenominatorText");
-            if (den) den.text = (next == 0 ? 100 : next).ToString();
+            if (den) den.text = $"{(next == 0 ? 100 : next)}%";
             F<GameObject>("exCompIcon")?.SetActive(active && ratio >= 100f);
             Debug.Log($"[Home] C.R. {ratio:0.0}% (next {next}%), Ex badge {badge}");
         }

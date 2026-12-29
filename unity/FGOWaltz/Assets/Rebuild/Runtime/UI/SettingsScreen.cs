@@ -125,6 +125,7 @@ namespace Rebuild.UI
             UIUtil.FitSafeArea(UIUtil.Find(t, "Container/SafeArea") as RectTransform);
 
             Rebuild.Extensions.AddSettingsRows(t);
+            ScrollIfTall(t);
 
             bool closed = false;
             // BackButton sits under SafeArea (beside Layout) in the prefab; either place is accepted
@@ -134,10 +135,46 @@ namespace Rebuild.UI
             else Debug.LogWarning("[Settings] BackButton not found");
             Debug.Log($"[Settings] opened: BGM={setting.BgmVolume} SE={setting.SeVolume} Voice={setting.VoiceVolume} Graphics={setting.Graphics}");
             while (!closed && !HomeScreen.ClosingAll) yield return null;
+            yield return ScreenFader.CloseCover(); // opened through black: it leaves through black too
             SaveStore.SaveAll();
             GraphicsQuality.Apply();
             Debug.Log($"[Settings] saved: BGM={setting.BgmVolume} SE={setting.SeVolume} Voice={setting.VoiceVolume} Graphics={setting.Graphics}");
             UnityEngine.Object.Destroy(canvas.gameObject);
+        }
+
+        /// Rows added through Extensions.SettingsRows can make the panel column taller than its 1920
+        /// slot (it stacks from the top: UpperCenter, spacing 100). Then the column scrolls, in a
+        /// viewport that starts where the slot starts and reaches the bottom of the safe area. When it
+        /// fits, nothing changes.
+        static void ScrollIfTall(Transform t)
+        {
+            var safe = UIUtil.Find(t, "Container/SafeArea") as RectTransform;
+            var layout = UIUtil.Find(t, "Container/SafeArea/Layout") as RectTransform;
+            if (!safe || !layout) return;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(layout);
+            float slot = layout.rect.height, need = LayoutUtility.GetPreferredHeight(layout);
+            if (need <= slot + 0.5f) return;
+            float top = layout.anchoredPosition.y + slot * (1 - layout.pivot.y); // from the safe area's centre
+            float width = layout.rect.width;
+
+            var vp = new GameObject("ScrollViewport", typeof(RectTransform), typeof(RectMask2D), typeof(Image), typeof(ScrollRect));
+            var vrt = (RectTransform)vp.transform;
+            vrt.SetParent(safe, false);
+            vrt.SetSiblingIndex(layout.GetSiblingIndex());
+            vrt.anchorMin = new Vector2(0.5f, 0); vrt.anchorMax = new Vector2(0.5f, 0.5f); vrt.pivot = new Vector2(0.5f, 1);
+            vrt.offsetMin = new Vector2(-width / 2, 40); vrt.offsetMax = new Vector2(width / 2, top);
+            var hit = vp.GetComponent<Image>(); hit.color = Color.clear; // drags between the panels scroll too
+
+            layout.SetParent(vrt, false);
+            layout.anchorMin = layout.anchorMax = layout.pivot = new Vector2(0.5f, 1);
+            layout.anchoredPosition = Vector2.zero;
+            layout.sizeDelta = new Vector2(width, need);
+
+            var sr = vp.GetComponent<ScrollRect>();
+            sr.content = layout; sr.viewport = vrt;
+            sr.horizontal = false; sr.vertical = true;
+            sr.movementType = ScrollRect.MovementType.Elastic;
+            sr.scrollSensitivity = 40;
         }
     }
 }

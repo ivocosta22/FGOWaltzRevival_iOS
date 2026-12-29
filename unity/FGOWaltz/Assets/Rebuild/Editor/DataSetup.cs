@@ -48,7 +48,7 @@ namespace Rebuild
                 }
 
             var q16 = GameData.Quest(16);
-            var o = QuestRules.Evaluate(q16, new PlayStats { tension = 40000, perfects = 130, maxCombo = 20 }, null);
+            var o = QuestRules.Evaluate(q16, new PlayStats { tension = 40000, perfects = 130, maxCombo = 20 });
             Debug.Log($"[DataSetup] quest 16 sample (Lv5, 130 perfects, combo 20): rank {(AssessmentId)o.rank} cleared {o.Cleared} DP {o.TotalDP} ({string.Join(", ", o.dp.Select(d => d.what + " " + d.dp))})");
         }
 
